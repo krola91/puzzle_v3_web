@@ -1,0 +1,62 @@
+---
+import romi from '../../assets/images/INICIO/imagen_43_romi.webp';
+import joselyn from '../../assets/images/INICIO/imagen_41_joselyn.webp';
+import andres from '../../assets/images/INICIO/imagen_33_andres.webp';
+import abel from '../../assets/images/INICIO/imagen_30_abel.webp';
+import adriana from '../../assets/images/INICIO/imagen_31_adriana.webp';
+import ana from '../../assets/images/INICIO/imagen_32_ana.webp';
+import carol from '../../assets/images/INICIO/imagen_34_caro.webp';
+import zulay from '../../assets/images/INICIO/imagen_44_zulay.webp';
+import elizabeth from '../../assets/images/INICIO/imagen_36_elizabeth.webp';
+interface Props { agency?: boolean; }
+const { agency = false } = Astro.props;
+const team = [
+  { name: 'Romi Tomás', role: 'CEO · Estrategia', image: romi },
+  { name: 'Joselyn', role: 'Gerente de proyectos', image: joselyn },
+  { name: 'Andrés', role: 'Responsable de paid media', image: andres },
+  { name: 'Abel', role: 'Especialista en campañas', image: abel },
+  { name: 'Adriana', role: 'Diseñadora sénior', image: adriana },
+  { name: 'Ana', role: 'Diseño y contenido para redes', image: ana },
+  { name: 'Carol', role: 'Desarrollo web · WordPress', image: carol },
+  { name: 'Zulay', role: 'Datos, paneles y automatización', image: zulay },
+  { name: 'Elizabeth', role: 'Redacción SEO y contenidos', image: elizabeth },
+  { name: 'Juan José Samper', role: 'Dirección creativa y audiovisual', image: null },
+];
+---
+<section class="team-section" aria-labelledby="team-title">
+  <div class="team-inner">
+    <p class="team-eyebrow">Las personas que encajan las piezas</p>
+    <div class="team-heading"><h2 id="team-title">Más de 15 años<br /> convirtiendo inversión <span>en<br class="desktop-break" /> ventas.</span></h2><p>{agency ? 'Puzzle Marketing es una agencia de marketing digital con sede en Alicante y clientes en toda España. Diez especialistas, sin intermediarios: hablas siempre con quien hace el trabajo.' : 'Desde Alicante coordinamos los proyectos de Puzzle España. Tendrás una persona de referencia que reúne al equipo de campañas, creatividad y medición cuando tu proyecto lo necesita.'}</p></div>
+    <div class="team-grid">{team.map((member) => <article class="team-card"><div class="team-photo">{member.image && <img src={member.image.src} alt={`Retrato de ${member.name}`} width={member.image.width} height={member.image.height} loading="lazy" />}</div><div class="team-info"><h3>{member.name}</h3><p>{member.role}</p></div></article>)}</div>
+    <a class="team-link" href="/la-agencia">Conocer la agencia <span aria-hidden="true">›</span></a>
+  </div>
+</section>
+<style>
+  .team-section{background:#fff;padding:20px}
+  .team-inner{max-width:1600px;margin:auto;padding:clamp(32px,4vw,65px);border-radius:32px;background:#f5f3ef;color:#0b0b0c}
+  .team-eyebrow{color:#e85d00;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700;margin:0 0 42px}
+  .team-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:40px}
+  .team-heading h2{font-size:clamp(40px,4.5vw,67px);font-weight:800;letter-spacing:-.065em;line-height:1.06;margin:0}
+  .team-heading h2 span{background:linear-gradient(110deg,#ffb77e,#e85d00);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .team-heading p{max-width:400px;color:#6b6b6b;line-height:1.55;text-align:right;font-size:16px;margin:0}
+  .team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;perspective:1100px}
+  .team-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;border-radius:22px;background:#fff;transform-style:preserve-3d;transition:transform .45s ease,box-shadow .45s ease}
+  .team-card:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle 160px at var(--glow-x,50%) var(--glow-y,50%),rgba(255,106,0,.25),transparent 100%);filter:blur(22px);transition:opacity .3s;z-index:1}
+  .team-card.is-hovered{transform:rotateX(3deg) rotateY(3deg);box-shadow:0 18px 36px #0002}.team-card.is-hovered:after{opacity:1}
+  .team-photo{aspect-ratio: .73;background:linear-gradient(135deg,#464646,#080808);overflow:hidden}.team-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .team-info{padding:20px;flex:1}.team-info h3{font-size:17px;line-height:1.2;letter-spacing:-.035em;font-weight:800;margin:0 0 7px}.team-info p{color:#6b6b6b;font-size:12px;line-height:1.4;margin:0}
+  .team-link{display:inline-block;font-size:13px;font-weight:700;text-decoration:none;margin-top:42px}.team-link:hover,.team-link:focus-visible{color:#ff6a00}.team-link span{margin-left:4px}
+  @media(max-width:1000px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.team-heading{align-items:start;flex-direction:column}.team-heading p{text-align:left}.desktop-break{display:none}}
+  @media(max-width:600px){.team-section{padding:12px}.team-inner{padding:32px 18px;border-radius:26px}.team-eyebrow{margin-bottom:28px}.team-heading{margin-bottom:28px}.team-heading h2{font-size:clamp(38px,9vw,56px)}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.team-card{border-radius:16px}.team-info{padding:14px}.team-info h3{font-size:15px}.team-link{margin-top:30px}}
+  @media(prefers-reduced-motion:reduce){.team-card,.team-card:after{transition:none}.team-card.is-hovered{transform:none}}
+</style>
+<script>
+  const team = document.querySelector<HTMLElement>('.team-section');
+  if (team && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    team.querySelectorAll<HTMLElement>('.team-card').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+</script>

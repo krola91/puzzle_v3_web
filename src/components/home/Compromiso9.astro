@@ -1,0 +1,38 @@
+---
+const commitments = [
+  { start: 'Si en 90 días no alcanzamos el objetivo pactado, seguimos', accent: 'sin honorarios de gestión.', text: 'Antes de empezar firmamos contigo un objetivo medible. Si a los tres meses no lo hemos alcanzado, seguimos trabajando sin cobrar honorarios hasta conseguirlo. Las condiciones quedan por escrito en el contrato.' },
+  { start: 'Mientras trabajamos contigo,', accent: 'no trabajamos con tu competencia.', text: 'Muchas agencias llevan a dos o tres empresas del mismo sector en la misma ciudad, con los mismos públicos y los mismos mensajes. Nosotros firmamos un cliente por sector y zona: lo que aprendemos con tu inversión es solo para ti.' },
+  { start: 'Antes de invertir, ponemos', accent: 'las previsiones sobre la mesa.', text: 'Con datos reales de las plataformas para tu sector y tu zona, simulamos qué contactos, qué coste y qué ventas puedes esperar con tu presupuesto. Si los números no salen, te lo decimos antes de que gastes un euro.' },
+];
+---
+<section class="commitments" aria-labelledby="commitments-title">
+  <div class="commitments-inner">
+    <h2 id="commitments-title">Tres compromisos, <span>por contrato.</span></h2>
+    <div class="commitments-list">{commitments.map((item, i) => <article class="commitment"><span class="number">{String(i + 1).padStart(2,'0')}</span><h3>{item.start} <span>{item.accent}</span></h3><p>{item.text}</p></article>)}</div>
+  </div>
+</section>
+<style>
+  .commitments{background:#fff;color:#0b0b0c;padding:clamp(70px,7vw,105px) 24px}
+  .commitments-inner{max-width:1330px;margin:auto}
+  .commitments h2{font-size:clamp(39px,4.5vw,65px);font-weight:800;line-height:1.05;letter-spacing:-.065em;margin:0}
+  .commitments h2 span{background:linear-gradient(100deg,#e85d00,#ffb77e);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .commitment{display:grid;grid-template-columns:.2fr .95fr .75fr;gap:clamp(24px,4vw,55px);align-items:start;padding:44px 0;border-top:1px solid #dedede}
+  .commitment:last-child{border-bottom:1px solid #dedede}
+  .number{font:400 clamp(48px,5vw,65px)/.9 Manrope,sans-serif;letter-spacing:-.05em;color:#e85d00}
+  .commitment h3{font-size:clamp(27px,3vw,40px);font-weight:800;line-height:1.08;letter-spacing:-.055em;margin:0;transform-origin:left center;transition:transform .35s ease}
+  .commitment h3:hover{transform:scale(1.08)}.commitment h3 span{color:#e85d00}
+  .commitment p{color:#6b6b6b;font-size:16px;line-height:1.55;margin:0}
+  @media(prefers-reduced-motion:no-preference){.js-reveal .commitments-inner{opacity:0;transition:opacity 1.3s ease}.js-reveal .commitments-inner.is-visible{opacity:1}}
+  @media(max-width:800px){.commitments{padding:65px 20px}.commitment{grid-template-columns:65px 1fr;gap:15px;padding:30px 0}.commitment p{grid-column:2}.commitment h3{font-size:clamp(26px,6vw,36px)}.commitments h2{font-size:clamp(38px,8vw,56px)}}
+  @media(max-width:420px){.commitment{grid-template-columns:1fr;gap:12px}.commitment p{grid-column:auto}}
+  @media(prefers-reduced-motion:reduce){.commitment h3{transition:none}.commitment h3:hover{transform:none}}
+</style>
+<script>
+  const section = document.querySelector('.commitments');
+  const content = section?.querySelector('.commitments-inner');
+  if (section && content && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    section.classList.add('js-reveal');
+    const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { content.classList.add('is-visible'); observer.disconnect(); } }, { threshold: .12 });
+    observer.observe(content);
+  }
+</script>

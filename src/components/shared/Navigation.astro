@@ -1,0 +1,56 @@
+---
+import logo from '../../assets/images/shared/LOGO_PUZZLE.webp';
+import ButtonIcon from './ButtonIcon.astro';
+const links = [
+  { label: 'Servicios', href: '/servicios' },
+  { label: 'Paid media', href: '/paid-media' },
+  { label: 'Consultoría', href: '/consultoria' },
+  { label: 'La agencia', href: '/la-agencia' },
+  { label: 'Casos de éxito', href: '/casos-de-exito' },
+  { label: 'Contacto', href: '/contacto' },
+];
+---
+<header class="site-header">
+  <nav class="navigation" aria-label="Navegación principal">
+    <a class="nav-logo" href="/" aria-label="Puzzle Marketing, inicio"><img src={logo.src} alt="Puzzle Marketing" width={logo.width} height={logo.height} /></a>
+    <div class="desktop-menu"><ul>{links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul></div>
+    <div class="nav-action"><a class="nav-cta button-motion" href="/contacto">Solicitar presupuesto <ButtonIcon /></a></div>
+    <details class="mobile-menu">
+      <summary aria-label="Abrir o cerrar menú"><span></span><span></span></summary>
+      <div class="mobile-panel">
+        <ul>{links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+        <a class="nav-cta button-motion" href="/contacto">Solicitar presupuesto <ButtonIcon /></a>
+      </div>
+    </details>
+  </nav>
+</header>
+<style>
+  .site-header{position:absolute;inset:0 0 auto;z-index:10;background:transparent;border:0}
+  .navigation{width:100%;min-height:108px;padding:0 clamp(24px,3vw,48px);display:grid;grid-template-columns:20% 60% 20%;align-items:center;gap:0}
+  .nav-logo{display:inline-flex;width:155px;max-width:90%;align-items:center}
+  .nav-logo img{display:block;width:100%;height:auto}
+  .desktop-menu{display:flex;justify-content:center}
+  .desktop-menu ul{display:flex;align-items:center;justify-content:center;gap:clamp(15px,1.65vw,28px);list-style:none;margin:0;padding:18px 25px;background:var(--color-white);border-radius:50px;white-space:nowrap}
+  .desktop-menu a{font-family:'Instrument Sans',sans-serif;font-size:clamp(12px,.9vw,14px);font-weight:600;text-decoration:none;color:var(--color-ink)}
+  .desktop-menu a:hover,.desktop-menu a:focus-visible{color:var(--color-orange-dark)}
+  .nav-action{display:flex;justify-content:flex-end}
+  .nav-cta{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;border-radius:50px;background:var(--color-orange);color:var(--color-white);padding:6px 6px 6px 20px;font:700 13px Manrope,sans-serif;text-decoration:none;transition:background .2s}
+  .nav-cta:hover,.nav-cta:focus-visible{background:var(--color-white);color:var(--color-ink)}
+  .nav-cta :global(.button-icon){width:35px;height:35px;background:var(--color-white);color:var(--color-orange);border-radius:50%;font-size:22px;line-height:1}
+  .nav-cta:hover :global(.button-icon),.nav-cta:focus-visible :global(.button-icon){background:var(--color-orange);color:var(--color-white)}
+  .mobile-menu{display:none}
+  @media(max-width:1100px){
+    .navigation{display:flex;justify-content:space-between;min-height:86px}
+    .nav-logo{width:135px}
+    .desktop-menu,.nav-action{display:none}
+    .mobile-menu{display:block}
+    .mobile-menu summary{display:flex;flex-direction:column;justify-content:center;gap:6px;cursor:pointer;list-style:none;width:46px;height:46px;border-radius:50%;background:var(--color-white);padding:13px}
+    .mobile-menu summary::-webkit-details-marker{display:none}
+    .mobile-menu summary span{height:2px;width:100%;background:var(--color-ink)}
+    .mobile-panel{position:absolute;top:calc(100% - 3px);left:16px;right:16px;background:var(--color-white);border-radius:22px;padding:12px 22px 22px;box-shadow:0 16px 32px #0003}
+    .mobile-panel ul{list-style:none;margin:0 0 20px;padding:0}
+    .mobile-panel li+li{border-top:1px solid #e8e8e8}
+    .mobile-panel li a{display:block;padding:13px 0;text-decoration:none;color:var(--color-ink);font-weight:600}
+    .mobile-panel .nav-cta{justify-content:space-between;width:100%}
+  }
+</style>

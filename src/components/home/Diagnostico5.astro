@@ -1,0 +1,85 @@
+---
+import ButtonIcon from '../shared/ButtonIcon.astro';
+const options = [
+  { problem: 'Mi agencia no me da respuestas claras', label: 'Auditoría y medición', title: 'Auditoría y medición', description: 'Podemos hacer una revisión independiente mientras tu agencia sigue gestionando las campañas. Comparamos sus informes con tus pedidos reales y las oportunidades de tu CRM.', steps: ['Revisar tus cuentas y la medición con acceso de lectura', 'Contrastar conversiones con pedidos o matrículas', 'Priorizar las correcciones y decidir cuál va antes'] },
+  { problem: 'Invierto en campañas y no llegan clientes', label: 'Google Ads y redes sociales', title: 'Google Ads y redes sociales', description: 'Antes de proponer más inversión, revisamos a quién llegas, qué prometes y qué ocurre en tu web. También comprobamos dónde se originan cada contacto y pedido.', steps: ['Ver qué campañas y públicos reciben el presupuesto', 'Comprobar qué anuncios generan contactos reales', 'Priorizar las acciones con mayor oportunidad de mejora'] },
+  { problem: 'Pago el tráfico y casi nadie contacta', label: 'Web, UX y CRO', title: 'Web, UX y CRO', description: 'Si la propuesta no se entiende, falta confianza o contactar resulta complicado, pagas por visitas que se van.', steps: ['Ver cómo navegan tus visitas (grabaciones y mapas de calor)', 'Aclarar la propuesta y acortar el formulario', 'Probar dos versiones y quedarnos con la que convierte'] },
+  { problem: 'Llegan contactos y no se cierran', label: 'CRM y automatización', title: 'CRM y automatización', description: 'Los contactos necesitan una respuesta rápida, seguimiento y un proceso claro. Revisamos qué ocurre desde que llegan hasta que se convierten en clientes.', steps: ['Medir cuánto se tarda en responder a cada contacto', 'Asignar responsables y próximos pasos a cada oportunidad', 'Diseñar un seguimiento que facilite el cierre'] },
+  { problem: 'Tengo equipo y falta dirección', label: 'Consultoría estratégica', title: 'Consultoría estratégica', description: 'Si ya tienes un equipo, podemos aportar una visión externa, prioridades claras y un plan compartido para avanzar con foco.', steps: ['Diagnosticar la situación, el equipo y las herramientas', 'Elegir los objetivos y las prioridades', 'Definir un plan de trabajo y revisión de resultados'] },
+];
+---
+<section class="diagnosis" aria-labelledby="diagnosis-title">
+  <div class="diagnosis-layout">
+    <div class="diagnosis-choice diagnosis-enter-left">
+      <p class="eyebrow">Diagnóstico en 30 segundos</p>
+      <h2 id="diagnosis-title" class="diagnosis-heading">¿Qué pieza <span>te falta?</span></h2>
+      <p class="diagnosis-intro">Elige lo que más se parece a tu situación y te decimos por dónde empezaríamos.</p>
+      <div class="diagnosis-options" role="group" aria-label="Elige tu situación">
+        {options.map((option, i) => <button class="diagnosis-option" type="button" data-option={i} aria-pressed="false"><span class="option-dot" aria-hidden="true"></span><span class="option-problem">{option.problem}</span><span class="option-label">{option.label}</span></button>)}
+      </div>
+    </div>
+    <div class="diagnosis-result diagnosis-enter-right" aria-live="polite" aria-atomic="true">
+      <p class="result-eyebrow">Tu pieza</p>
+      <div class="result-content" data-result><h3>Empecemos<br /><span>por ti.</span></h3><p>Selecciona la situación que mejor describa tu negocio para descubrir por dónde empezaríamos.</p></div>
+      <a class="result-cta button-motion" href="/contacto">Solicitar presupuesto con este diagnóstico <ButtonIcon /></a>
+    </div>
+  </div>
+  <script type="application/json" id="diagnosis-data" set:html={JSON.stringify(options).replace(/</g, '\\u003c')} />
+</section>
+<style>
+  .diagnosis{background:#fff;padding:clamp(60px,5vw,90px) 24px}
+  .diagnosis-layout{max-width:1330px;margin:auto;display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:stretch}
+  .diagnosis-choice,.diagnosis-result{border-radius:30px;padding:clamp(28px,3.2vw,46px);min-width:0}
+  .diagnosis-choice{background:#f5f3ef}
+  .eyebrow,.result-eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 24px}
+  .eyebrow{color:#ff6a00}.result-eyebrow{color:#0b0b0c}
+  .diagnosis-heading{font-size:clamp(38px,4vw,60px);font-weight:800;line-height:1.05;letter-spacing:-.06em;margin:0 0 14px}
+  .diagnosis-heading span{background:linear-gradient(100deg,#e85d00,#ffb77e);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .diagnosis-intro{max-width:560px;color:#777;font-size:18px;line-height:1.5;margin:0 0 18px}
+  .diagnosis-options{display:grid;gap:14px}
+  .diagnosis-option{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;border:0;border-radius:17px;padding:14px 18px;background:#fff;color:#0b0b0c;text-align:left;cursor:pointer;transition:background-color .25s,color .25s,transform .25s}
+  .diagnosis-option:hover,.diagnosis-option:focus-visible,.diagnosis-option[aria-pressed='true']{background:#0b0b0c;color:#fff;transform:scale(1.015)}
+  .option-dot{flex:none;width:21px;height:21px;border:1px solid #bbb;border-radius:50%}
+  .diagnosis-option:hover .option-dot,.diagnosis-option:focus-visible .option-dot,.diagnosis-option[aria-pressed='true'] .option-dot{background:#ff6a00;border-color:#ff6a00}
+  .option-problem{font-size:16px;font-weight:700}.option-label{margin-left:auto;text-align:right;color:#aaa;font-size:13px}
+  .diagnosis-option:hover .option-label,.diagnosis-option:focus-visible .option-label,.diagnosis-option[aria-pressed='true'] .option-label{color:#ffb77e}
+  .diagnosis-result{display:flex;flex-direction:column;align-items:flex-start;background:#ff6a00;color:#0b0b0c}
+  .result-content{flex:1;width:100%}.result-content :global(h3){font:800 clamp(38px,4vw,62px)/1.04 Manrope,sans-serif;letter-spacing:-.06em;margin:0 0 16px}.result-content :global(h3 span){color:#fff}
+  .result-content :global(p){font-size:18px;line-height:1.5;margin:0;max-width:460px}.result-content :global(h4){font:700 16px Manrope,sans-serif;margin:54px 0 14px}.result-content :global(ul){list-style:none;margin:0;padding:0;display:grid;gap:12px}.result-content :global(li){font-size:16px;line-height:1.4}.result-content :global(li::before){content:'→';margin-right:10px}
+  .result-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:15px;max-width:100%;border-radius:50px;background:#0b0b0c;color:#fff;padding:6px 6px 6px 23px;text-decoration:none;font:700 14px Manrope,sans-serif;margin-top:36px}
+  .result-cta:hover,.result-cta:focus-visible{background:#fff;color:#0b0b0c}.result-cta :global(.button-icon){width:38px;height:38px;border-radius:50%;background:#ff6a00}.result-cta :global(.button-icon__arrow:first-child){filter:brightness(0)}
+  @media(prefers-reduced-motion:no-preference){.js-reveal .diagnosis-enter-left,.js-reveal .diagnosis-enter-right{opacity:0;transition:opacity 1s ease,transform 1s ease}.js-reveal .diagnosis-enter-left{transform:translateX(-35px)}.js-reveal .diagnosis-enter-right{transform:translateX(35px)}.js-reveal .diagnosis-enter-left.is-visible,.js-reveal .diagnosis-enter-right.is-visible{opacity:1;transform:translateX(0)}.js-reveal .diagnosis-heading{opacity:0;transform:translateY(25px);transition:opacity 1s .2s ease,transform 1s .2s ease}.js-reveal .is-visible .diagnosis-heading{opacity:1;transform:translateY(0)}}
+  @media(max-width:800px){.diagnosis{padding:55px 16px}.diagnosis-layout{grid-template-columns:1fr}.diagnosis-choice,.diagnosis-result{padding:28px 22px;border-radius:24px}.diagnosis-intro{font-size:16px}.option-label{font-size:12px}.option-problem{font-size:14px}.result-content :global(h4){margin-top:35px}.result-cta{font-size:13px}.result-content :global(p){font-size:16px}}
+  @media(max-width:420px){.diagnosis-option{flex-wrap:wrap}.option-label{width:100%;padding-left:35px;text-align:left}}
+  @media(prefers-reduced-motion:reduce){.diagnosis-option,.result-cta{transition:none}}
+</style>
+<script>
+  const diagnosis = document.querySelector<HTMLElement>('.diagnosis');
+  const data = document.querySelector<HTMLScriptElement>('#diagnosis-data');
+  const result = diagnosis?.querySelector<HTMLElement>('[data-result]');
+  const buttons = diagnosis?.querySelectorAll<HTMLButtonElement>('[data-option]');
+  if (data && result && buttons) {
+    const options: { problem: string; title: string; description: string; steps: string[] }[] = JSON.parse(data.textContent || '[]');
+    const choose = (index: number) => {
+      const option = options[index];
+      if (!option) return;
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      const heading = document.createElement('h3');
+      const words = option.title.split(' ');
+      heading.append(document.createTextNode(words.shift() || ''));
+      const accent = document.createElement('span'); accent.textContent = ` ${words.join(' ')}`; heading.append(accent);
+      const description = document.createElement('p'); description.textContent = option.description;
+      const subheading = document.createElement('h4'); subheading.textContent = 'Por dónde empezaríamos';
+      const list = document.createElement('ul'); option.steps.forEach((step) => { const item = document.createElement('li'); item.textContent = step; list.append(item); });
+      result.replaceChildren(heading, description, subheading, list);
+      const link = diagnosis?.querySelector<HTMLAnchorElement>('.result-cta');
+      if (link) link.href = `/contacto?diagnostico=${encodeURIComponent(option.problem)}`;
+    };
+    buttons.forEach((button, index) => { button.addEventListener('click', () => choose(index)); button.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') choose(index); }); });
+  }
+  if (diagnosis && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    diagnosis.classList.add('js-reveal');
+    const observer = new IntersectionObserver((entries, observer) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: .1 });
+    diagnosis.querySelectorAll('.diagnosis-enter-left, .diagnosis-enter-right').forEach((item) => observer.observe(item));
+  }
+</script>

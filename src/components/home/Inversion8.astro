@@ -1,0 +1,79 @@
+---
+import background from '../../assets/images/INICIO/imagen_38_fondo-dashboard.webp';
+import ButtonIcon from '../shared/ButtonIcon.astro';
+const metrics = [
+  { label: 'Inversión', value: '3.005 €', points: '0,64 167,53 334,48 501,39 668,44 835,29 1000,24' },
+  { label: 'Contactos', value: '86', points: '0,66 167,61 334,42 501,49 668,33 835,28 1000,18' },
+  { label: 'Contactos válidos', value: '50', points: '0,61 167,49 334,37 501,37 668,48 835,48 1000,48' },
+  { label: 'Coste / contacto válido', value: '60,10 €', points: '0,24 167,33 334,30 501,46 668,41 835,57 1000,53' },
+  { label: 'Valor de ventas', value: '8.847 €', points: '0,70 167,60 334,64 501,42 668,36 835,26 1000,15' },
+  { label: 'Retorno', value: '2,9x', points: '0,67 167,55 334,60 501,43 668,38 835,33 1000,21' },
+];
+const rows = [
+  ['Google Ads', '1.120 €', '20', '56,00 €', '4.032 €', '3,6x'],
+  ['Meta Ads', '845 €', '14', '60,36 €', '2.620 €', '3,1x'],
+  ['LinkedIn Ads', '610 €', '11', '55,45 €', '1.464 €', '2,4x'],
+  ['TikTok Ads', '430 €', '5', '86,00 €', '731 €', '1,7x'],
+];
+const features = [
+  { title: 'Inversión y resultados', text: 'Cuánto inviertes, cuántos contactos generas y cuánto cuesta cada resultado.' },
+  { title: 'Calidad de los contactos', text: 'Cuántos contactos son válidos, cuáles avanzan y qué campañas traen las mejores oportunidades.' },
+  { title: 'Ventas y rentabilidad', text: 'Con el CRM conectado, cada campaña al lado de lo que ha vendido.' },
+];
+---
+<section class="investment-section" aria-labelledby="investment-title">
+  <div class="investment-inner" style={`--investment-background:url("${background.src}")`}>
+    <div class="investment-heading"><h2 id="investment-title">Siempre sabrás qué está<br class="desktop-break" /> pasando <span>con tu inversión.</span></h2><p>Un panel conectado a tus plataformas y a tu CRM: cuánto inviertes, qué canal vende y cuánto te cuesta cada cliente ves tú y lo ve tu dirección financiera.</p></div>
+    <div class="dashboard">
+      <div class="dashboard-header"><p><strong>Panel de resultados</strong><span class="status-dot"></span><span>Datos de ejemplo</span></p><span>Periodo ilustrativo</span></div>
+      <div class="dashboard-metrics" aria-label="Selecciona una métrica para ver su gráfica">{metrics.map((metric, i) => <button type="button" class="dashboard-metric" aria-pressed={i === 2 ? 'true' : 'false'} data-points={metric.points} data-label={metric.label}><span>{metric.label}</span><strong>{metric.value}</strong></button>)}</div>
+      <div class="chart-container"><p class="chart-label" aria-live="polite">Evolución: Contactos válidos</p><svg viewBox="0 0 1000 100" preserveAspectRatio="none" role="img" aria-label="Gráfica de ejemplo de contactos válidos"><defs><linearGradient id="investment-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff6a00" stop-opacity=".32"/><stop offset="100%" stop-color="#ff6a00" stop-opacity="0"/></linearGradient></defs><polygon class="chart-fill" points="0,61 167,49 334,37 501,37 668,48 835,48 1000,48 1000,100 0,100" fill="url(#investment-fill)"/><polyline class="chart-line" points="0,61 167,49 334,37 501,37 668,48 835,48 1000,48" fill="none" stroke="#ff6a00" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+      <div class="table-scroll"><table><thead><tr><th>Canal</th><th>Inversión</th><th>Contactos válidos</th><th>Coste / contacto</th><th>Ventas</th><th>Retorno</th></tr></thead><tbody>{rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody></table></div>
+      <p class="dashboard-note">Ejemplo ilustrativo · datos ficticios</p>
+    </div>
+    <div class="investment-features">{features.map((feature) => <article><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div>
+    <a class="investment-cta button-motion" href="/contacto">Hablar con un especialista <ButtonIcon /></a>
+  </div>
+</section>
+<style>
+  .investment-section{background:#fff;padding:20px 12px}
+  .investment-inner{max-width:1600px;margin:auto;padding:clamp(35px,4vw,65px);border-radius:30px;background:#09090a var(--investment-background) center / cover no-repeat;color:#fff}
+  .investment-heading{display:flex;align-items:end;justify-content:space-between;gap:45px;margin-bottom:38px}
+  .investment-heading h2{font-size:clamp(39px,4.4vw,65px);line-height:1.06;font-weight:800;letter-spacing:-.065em;margin:0}.investment-heading h2 span{background:linear-gradient(100deg,#e85d00,#ffb77e);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .investment-heading>p{max-width:430px;color:#a8aeb9;font-size:16px;line-height:1.5;margin:0}
+  .dashboard{background:#151517;border:1px solid #2b2b2f;border-radius:22px;padding:clamp(18px,2vw,28px)}
+  .dashboard-header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a8aeb9;font-size:11px;margin-bottom:18px}.dashboard-header p{display:flex;align-items:center;gap:9px;margin:0}.dashboard-header strong{color:#fff;font-size:14px}.status-dot{width:8px;height:8px;background:#31d9b8;border-radius:50%}
+  .dashboard-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.dashboard-metric{display:flex;flex-direction:column;align-items:start;gap:10px;text-align:left;min-width:0;background:#202023;border:0;border-radius:13px;padding:14px;color:#fff;cursor:pointer;transition:background .25s,color .25s}.dashboard-metric span{color:#a8aeb9;font-size:11px;line-height:1.3}.dashboard-metric strong{font:800 clamp(16px,1.7vw,23px)/1 Manrope,sans-serif}.dashboard-metric[aria-pressed='true'],.dashboard-metric:hover,.dashboard-metric:focus-visible{background:#ff6a00;color:#0b0b0c}.dashboard-metric[aria-pressed='true'] span,.dashboard-metric:hover span,.dashboard-metric:focus-visible span{color:#0b0b0c}
+  .chart-container{margin-top:25px}.chart-label{color:#a8aeb9;font-size:11px;margin:0 0 6px}.chart-container svg{display:block;width:100%;height:100px;overflow:visible}.chart-line,.chart-fill{transition:all .4s ease}
+  .table-scroll{overflow-x:auto;margin-top:16px}table{border-collapse:collapse;width:100%;min-width:670px;text-align:right;font-size:12px}th{text-transform:uppercase;letter-spacing:.1em;color:#a8aeb9;font-size:10px;font-weight:400}th,td{padding:12px 0;border-bottom:1px solid #29292b}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border:0}td:last-child{color:#ff8b39}tbody tr:nth-child(-n+2) td:last-child{color:#31d9b8}.dashboard-note{font-size:10px;color:#a8aeb9;margin:18px 0 0}
+  tbody tr{transition:background-color .25s}tbody tr:hover{background:rgba(255,106,0,.16)}
+  .investment-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:35px}.investment-features article{background:#151517;border-radius:18px;padding:25px;transition:background-color .3s,color .3s}.investment-features h3{font-size:18px;letter-spacing:-.03em;margin:0 0 10px}.investment-features p{color:#a8aeb9;font-size:14px;line-height:1.5;margin:0;transition:color .3s}.investment-features article:hover{background:#f5f3ef;color:#0b0b0c}.investment-features article:hover p{color:#6b6b6b}
+  .investment-features article:hover h3{color:#ff6a00}
+  .investment-cta{display:inline-flex;align-items:center;gap:16px;margin-top:35px;border-radius:50px;background:#ff6a00;color:#fff;padding:6px 6px 6px 22px;text-decoration:none;font:700 14px Manrope,sans-serif}.investment-cta:hover,.investment-cta:focus-visible{background:#fff;color:#0b0b0c}.investment-cta :global(.button-icon){width:36px;height:36px;border-radius:50%;background:#fff}.investment-cta:hover :global(.button-icon),.investment-cta:focus-visible :global(.button-icon){background:#ff6a00}
+  @media(prefers-reduced-motion:no-preference){.js-reveal .investment-heading h2{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s ease}.js-reveal .investment-heading h2.is-visible{opacity:1;transform:translateY(0)}}
+  @media(max-width:900px){.investment-heading{align-items:start;flex-direction:column;gap:20px}.desktop-break{display:none}.dashboard-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.investment-features{grid-template-columns:1fr}.investment-features article{padding:22px}}
+  @media(max-width:500px){.investment-section{padding:12px}.investment-inner{padding:35px 18px;border-radius:24px}.investment-heading h2{font-size:clamp(36px,9vw,52px)}.dashboard{padding:16px}.dashboard-header{align-items:start;flex-direction:column}.dashboard-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(prefers-reduced-motion:reduce){.dashboard-metric,.investment-features article,.investment-features p,.chart-line,.chart-fill{transition:none}}
+</style>
+<script>
+  const investment = document.querySelector<HTMLElement>('.investment-section');
+  const metrics = investment?.querySelectorAll<HTMLButtonElement>('.dashboard-metric');
+  const line = investment?.querySelector<SVGPolylineElement>('.chart-line');
+  const fill = investment?.querySelector<SVGPolygonElement>('.chart-fill');
+  const chart = investment?.querySelector<SVGSVGElement>('.chart-container svg');
+  const label = investment?.querySelector<HTMLElement>('.chart-label');
+  if (metrics && line && fill && chart && label) {
+    const select = (button: HTMLButtonElement) => {
+      const points = button.dataset.points; const name = button.dataset.label;
+      if (!points || !name) return;
+      metrics.forEach((metric) => metric.setAttribute('aria-pressed', String(metric === button)));
+      line.setAttribute('points', points); fill.setAttribute('points', `${points} 1000,100 0,100`);
+      chart.setAttribute('aria-label', `Gráfica de ejemplo de ${name.toLowerCase()}`); label.textContent = `Evolución: ${name}`;
+    };
+    metrics.forEach((button) => { button.addEventListener('click', () => select(button)); button.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') select(button); }); });
+  }
+  if (investment && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const title = investment.querySelector('h2'); investment.classList.add('js-reveal');
+    if (title) { const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { title.classList.add('is-visible'); observer.disconnect(); } }, { threshold: .15 }); observer.observe(title); }
+  }
+</script>

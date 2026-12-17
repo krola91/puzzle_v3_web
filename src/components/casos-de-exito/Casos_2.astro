@@ -1,0 +1,34 @@
+---
+import Casos from '../home/Casos3.astro';
+const filters = ['Todos', 'Google Ads', 'Redes sociales', 'Web y CRO', 'SEO y GEO', 'CRM'];
+---
+<section class="case-categories" aria-label="Casos de éxito por servicio">
+  <div class="case-category-inner">
+    <div class="case-filter-tabs" role="tablist" aria-label="Servicios">
+      {filters.map((filter, i) => <button type="button" role="tab" id={`category-tab-${i}`} aria-controls={`category-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{filter}</button>)}
+    </div>
+  </div>
+  <div id="category-panel-0" role="tabpanel" aria-labelledby="category-tab-0"><Casos /></div>
+  {filters.slice(1).map((filter, i) => <div class="category-placeholder" id={`category-panel-${i + 1}`} role="tabpanel" aria-labelledby={`category-tab-${i + 1}`} hidden><p>Los casos de {filter} se añadirán próximamente.</p></div>)}
+</section>
+<style>
+.case-categories{background:#fff;padding:35px 0}.case-category-inner{max-width:1600px;margin:auto;padding:0 clamp(24px,4vw,60px)}.case-filter-tabs{display:flex;flex-wrap:wrap;gap:10px}.case-filter-tabs button{border:0;border-radius:50px;background:#eeece8;color:#0b0b0c;padding:12px 20px;font:700 14px 'Instrument Sans',sans-serif;cursor:pointer;transition:background-color .25s,color .25s}.case-filter-tabs button[aria-selected='true']{background:#d6d3ce;color:#0b0b0c}.case-filter-tabs button:hover,.case-filter-tabs button:focus-visible{background:#d6d3ce;color:#0b0b0c}.case-categories :global(.cases-section){padding-top:55px}.category-placeholder{max-width:1480px;margin:55px auto 20px;padding:40px;background:#f5f3ef;border-radius:22px;color:#6b6b6b}.category-placeholder[hidden]{display:none}.category-placeholder p{margin:0}@media(max-width:700px){.case-categories{padding:25px 0}.case-category-inner{padding:0 20px}.case-filter-tabs{gap:8px}.case-filter-tabs button{padding:10px 15px;font-size:13px}.case-categories :global(.cases-section){padding-top:30px}.category-placeholder{margin:30px 12px 0;padding:25px}}
+</style>
+<script>
+  const categories = document.querySelector<HTMLElement>('.case-categories');
+  const tabs = Array.from(categories?.querySelectorAll<HTMLButtonElement>('.case-filter-tabs [role="tab"]') || []);
+  const select = (index: number, focus = false) => {
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute('aria-controls') || ''); if (panel) panel.hidden = !selected;
+    });
+    if (focus) tabs[index]?.focus();
+  };
+  tabs.forEach((tab,index) => {
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') select(index); });
+    tab.addEventListener('keydown', (event) => { let next = index; if (event.key === 'ArrowRight') next = (index + 1) % tabs.length; else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length; else if (event.key === 'Home') next = 0; else if (event.key === 'End') next = tabs.length - 1; else return; event.preventDefault(); select(next, true); });
+  });
+</script>
+

@@ -1,0 +1,60 @@
+---
+import ButtonIcon from '../shared/ButtonIcon.astro';
+const description = 'Dinos qué inviertes hoy y adónde quieres llegar. Te llamamos con una primera lectura de tus números.';
+const budgets = ['1.000–2.999 €', '3.000–4.999 €', '5.000–7.999 €', '8.000–10.000 €', 'Más de 10.000 €'];
+---
+<section class="contact-section" id="contacto" aria-labelledby="contact-title">
+  <div class="contact-inner">
+    <div class="contact-copy"><h2 id="contact-title">Cuéntanos qué<br /> resultados<br /><span>quieres<br /> conseguir.</span></h2><p aria-label={description}><span class="typing-text" aria-hidden="true">{description}</span></p></div>
+    <form class="contact-form">
+      <div class="form-grid">
+        <div class="field"><label for="contact-name">Nombre</label><input id="contact-name" name="nombre" placeholder="Tu nombre" autocomplete="name" required /></div>
+        <div class="field"><label for="contact-company">Empresa</label><input id="contact-company" name="empresa" placeholder="Nombre de la empresa" autocomplete="organization" required /></div>
+        <div class="field"><label for="contact-email">Correo</label><input id="contact-email" name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required /></div>
+        <div class="field"><label for="contact-phone">Teléfono (opcional)</label><input id="contact-phone" name="telefono" type="tel" placeholder="+34 600 00 00 00" autocomplete="tel" /></div>
+      </div>
+      <fieldset class="budget"><legend>Presupuesto aproximado (opcional)</legend><div class="budget-options">{budgets.map((budget) => <label><input type="radio" name="presupuesto" value={budget} /><span>{budget}</span></label>)}</div></fieldset>
+      <div class="field message-field"><label for="contact-message">Cuéntanos tu caso (opcional)</label><textarea id="contact-message" name="mensaje" placeholder="¿Qué quieres conseguir y en qué plazo?" rows="4"></textarea></div>
+      <div class="form-bottom"><button type="submit" class="contact-submit button-motion">Solicitar presupuesto <ButtonIcon /></button><p>Usaremos tus datos para atender esta solicitud.</p></div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<style>
+  .contact-section{background:#fff;padding:20px 12px}
+  .contact-inner{max-width:1600px;margin:auto;border-radius:30px;background:#ff6a00;padding:clamp(35px,4vw,65px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:start}
+  .contact-copy h2{font-size:clamp(48px,5.5vw,78px);line-height:1.02;font-weight:800;letter-spacing:-.065em;margin:0 0 24px}.contact-copy h2 span{color:#fff}
+  .contact-copy p{max-width:480px;font-size:16px;line-height:1.55;min-height:3.1em;margin:0}
+  .contact-form{background:#fff;border-radius:24px;padding:clamp(24px,2.7vw,35px);box-shadow:0 20px 45px #b4470033}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+  .field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label,.budget legend{font-size:12px;font-weight:700;transform-origin:left center;transition:transform .25s;color:#0b0b0c}.field:hover label,.field:focus-within label{transform:scale(1.08)}
+  .field input,.field textarea{width:100%;border:1px solid transparent;outline:none;border-radius:10px;background:#f5f3ef;color:#0b0b0c;padding:13px;font:400 13px 'Instrument Sans',sans-serif;transition:border-color .25s}.field input::placeholder,.field textarea::placeholder{color:#a5a5a5}.field input:hover,.field input:focus,.field textarea:hover,.field textarea:focus{border-color:#ff6a00}.field textarea{resize:vertical;min-height:90px}
+  .budget{border:0;padding:0;margin:20px 0}.budget legend{margin-bottom:12px}.budget-options{display:flex;flex-wrap:wrap;gap:7px}.budget-options label{position:relative;cursor:pointer}.budget-options input{position:absolute;opacity:0;width:1px;height:1px}.budget-options span{display:inline-block;border:1px solid #ddd;border-radius:50px;padding:8px 12px;font-size:12px;transition:background-color .25s,border-color .25s,color .25s}.budget-options label:hover span,.budget-options input:checked+span{background:#ff6a00;border-color:#ff6a00;color:#0b0b0c}.budget-options input:focus-visible+span{outline:2px solid #0b0b0c;outline-offset:2px}
+  .form-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}.form-bottom p{font-size:11px;line-height:1.4;color:#6b6b6b;text-align:right;margin:0}.contact-submit{display:inline-flex;align-items:center;gap:14px;flex:none;border:0;border-radius:50px;background:#0b0b0c;color:#fff;padding:6px 6px 6px 20px;font:700 13px Manrope,sans-serif;cursor:pointer}.contact-submit:hover,.contact-submit:focus-visible{background:#f5f3ef;color:#0b0b0c}.contact-submit :global(.button-icon){width:34px;height:34px;border-radius:50%;background:#ff6a00}.contact-submit :global(.button-icon__arrow:first-child){filter:brightness(0)}.form-status{font-size:12px;line-height:1.4;color:#6b6b6b;margin:12px 0 0}.form-status:empty{display:none}
+  @media(prefers-reduced-motion:no-preference){.js-reveal .contact-copy h2,.js-reveal .contact-form{opacity:0;transition:opacity 1.2s ease,transform 1.2s ease}.js-reveal .contact-form{transform:translateX(35px)}.js-reveal .contact-copy h2.is-visible,.js-reveal .contact-form.is-visible{opacity:1;transform:translateX(0)}}
+  @media(max-width:850px){.contact-inner{grid-template-columns:1fr;gap:35px}.contact-copy h2 br{display:none}.contact-copy h2{max-width:700px}.contact-copy p{max-width:550px}}
+  @media(max-width:500px){.contact-section{padding:12px}.contact-inner{padding:34px 20px;border-radius:24px}.contact-copy h2{font-size:clamp(42px,10vw,60px)}.contact-form{padding:22px 18px}.form-grid{grid-template-columns:1fr}.form-bottom{align-items:flex-start;flex-direction:column}.form-bottom p{text-align:left}}
+  @media(prefers-reduced-motion:reduce){.field label,.field input,.field textarea,.budget-options span{transition:none}}
+</style>
+<script>
+  const section = document.querySelector<HTMLElement>('.contact-section');
+  const text = section?.querySelector<HTMLElement>('.typing-text');
+  if (section && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    section.classList.add('js-reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: .1 });
+    section.querySelectorAll('.contact-copy h2, .contact-form').forEach((element) => revealObserver.observe(element));
+  }
+  if (section && text && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const original = text.textContent || '';
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect(); let index = 0; text.textContent = '';
+        const write = () => { if (index < original.length) { index++; text.textContent = original.slice(0, index); window.setTimeout(write, 24); } };
+        write();
+      }
+    }, { threshold: .2 });
+    observer.observe(section);
+  }
+  const form = section?.querySelector<HTMLFormElement>('.contact-form');
+  form?.addEventListener('submit', (event) => { event.preventDefault(); const status = form.querySelector<HTMLElement>('.form-status'); if (status) status.textContent = 'El envío del formulario aún no está disponible.'; });
+</script>

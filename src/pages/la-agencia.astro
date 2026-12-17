@@ -1,0 +1,34 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/la-agencia/Hero_1.astro';
+import Equipo from '../components/la-agencia/Equipo_2.astro';
+import Distintos from '../components/la-agencia/Distintos_3.astro';
+import Sedes from '../components/la-agencia/Sedes_4.astro';
+import Casos from '../components/la-agencia/Casos_5.astro';
+import Llamado from '../components/la-agencia/Llamado_6.astro';
+import Compromiso from '../components/la-agencia/Compromiso_7.astro';
+import Contacto from '../components/la-agencia/Contacto_8.astro';
+import Preguntas from '../components/la-agencia/Preguntas_9.astro';
+---
+<Layout title="La agencia | Puzzle Marketing" description="Conoce al equipo de Puzzle Marketing, agencia de marketing digital en Alicante.">
+  <div class="agency-page">
+    <Hero /><Equipo /><Distintos /><Sedes /><Casos /><Llamado /><Compromiso /><Contacto /><Preguntas />
+  </div>
+</Layout>
+
+<style is:global>
+  @media (min-width: 1001px) {
+    .agency-page .hero-title .title-line,
+    .agency-page .hero-title-reveal .title-line { white-space: nowrap; }
+    .agency-page .hero-agency .hero-description { max-width: 490px; }
+    .agency-page .team-heading h2 { max-width: 760px; }
+    .agency-page .team-heading p { max-width: 390px; }
+    .agency-page .difference-heading h2 { white-space: nowrap; }
+    .agency-page .difference-heading > p { max-width: 320px; }
+    .agency-page .agency-difference-grid h3 { max-width: 470px; }
+    .agency-page .agency-difference-grid article p { max-width: 500px; }
+    .agency-page .locations-inner h2 { max-width: 1200px; }
+    .agency-page .cases-heading h2 { white-space: nowrap; }
+    .agency-page .contact-copy p { max-width: 460px; }
+  }
+</style>

@@ -1,0 +1,56 @@
+<div class="custom-cursor" aria-hidden="true">
+  <span class="custom-cursor__dot"></span>
+  <span class="custom-cursor__ring"></span>
+</div>
+
+<style>
+  .custom-cursor { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    :global(html.has-custom-cursor), :global(html.has-custom-cursor *) { cursor: none !important; }
+    .custom-cursor { display: block; opacity: 0; pointer-events: none; position: fixed; inset: 0; z-index: 9999; transition: opacity .15s; }
+    .custom-cursor.is-visible { opacity: 1; }
+    .custom-cursor__dot, .custom-cursor__ring { position: fixed; top: 0; left: 0; border-radius: 50%; will-change: transform; }
+    .custom-cursor__dot { width: 8px; height: 8px; background: #dedede; }
+    .custom-cursor__ring { width: 54px; height: 54px; border: 1.5px solid #dedede; transition: width .2s, height .2s, background-color .2s; }
+    .custom-cursor.is-over-title .custom-cursor__ring { width: 72px; height: 72px; }
+    .custom-cursor.is-over-logo { mix-blend-mode: difference; }
+    .custom-cursor.is-over-logo .custom-cursor__ring { width: 72px; height: 72px; border-color: #fff; background: #fff; }
+    .custom-cursor.is-over-logo .custom-cursor__dot { opacity: 0; }
+  }
+</style>
+
+<script>
+  const cursor = document.querySelector<HTMLElement>('.custom-cursor');
+  const dot = document.querySelector<HTMLElement>('.custom-cursor__dot');
+  const ring = document.querySelector<HTMLElement>('.custom-cursor__ring');
+  const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  if (cursor && dot && ring && pointer.matches) {
+    let x = 0, y = 0, ringX = 0, ringY = 0;
+    let started = false;
+    let frame = 0;
+    const animate = () => {
+      ringX += (x - ringX) * 0.18;
+      ringY += (y - ringY) * 0.18;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      if (Math.abs(x - ringX) + Math.abs(y - ringY) > 0.1) frame = requestAnimationFrame(animate);
+      else frame = 0;
+    };
+    window.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      x = event.clientX; y = event.clientY;
+      dot.style.transform = `translate3d(${x - 4}px, ${y - 4}px, 0)`;
+      if (!started) { ringX = x; ringY = y; started = true; }
+      cursor.classList.add('is-visible');
+      document.documentElement.classList.add('has-custom-cursor');
+      if (!frame) frame = requestAnimationFrame(animate);
+    });
+    document.addEventListener('pointerout', (event) => {
+      if (!event.relatedTarget) { cursor.classList.remove('is-visible'); document.documentElement.classList.remove('has-custom-cursor'); }
+    });
+    window.addEventListener('blur', () => { cursor.classList.remove('is-visible'); document.documentElement.classList.remove('has-custom-cursor'); });
+    const logo = document.querySelector('.nav-logo');
+    logo?.addEventListener('pointerenter', () => cursor.classList.add('is-over-logo'));
+    logo?.addEventListener('pointerleave', () => cursor.classList.remove('is-over-logo'));
+  }
+</script>

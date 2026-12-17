@@ -1,0 +1,21 @@
+<nav class="mobile-nav" aria-label="Navegación móvil">
+  <a class="mobile-nav-item home" href="/" aria-label="Inicio"><span aria-hidden="true">⌂</span><b>Home</b></a>
+  <div class="mobile-nav-group"><button class="mobile-nav-item" type="button" aria-expanded="false" aria-controls="mobile-solutions"><span aria-hidden="true">☷</span><b>Soluciones</b></button><div class="mobile-dropdown" id="mobile-solutions" hidden><a href="/servicios">Servicios</a><a href="/paid-media">Paid media</a><a href="/consultoria">Consultoría</a></div></div>
+  <a class="mobile-nav-item whatsapp" href="https://wa.me/34617490609" aria-label="Contactar por WhatsApp"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.6 8.1c.3-.3.7-.3.9.1l.8 1.6c.1.3 0 .5-.3.8l-.4.4c.5 1 1.3 1.8 2.3 2.3l.4-.4c.3-.3.5-.4.8-.3l1.6.8c.4.2.4.6.1.9-.5.7-1.2.9-2 .7-2.5-.6-5.1-3.2-5.7-5.7-.2-.8 0-1.5.7-2Z"/></svg></span><b>WhatsApp</b></a>
+  <div class="mobile-nav-group"><button class="mobile-nav-item" type="button" aria-expanded="false" aria-controls="mobile-more"><span aria-hidden="true">•••</span><b>Más</b></button><div class="mobile-dropdown" id="mobile-more" hidden><a href="/#contacto">Contacto</a><a href="/la-agencia">La agencia</a><a href="/casos-de-exito">Casos de éxito</a></div></div>
+</nav>
+<style>
+  .mobile-nav{display:none}
+  @media(max-width:700px){.mobile-nav{position:fixed;z-index:100;bottom:max(10px,env(safe-area-inset-bottom));left:10px;right:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:7px;background:#fff;border-radius:26px;box-shadow:0 5px 30px #0003}.mobile-nav-item{width:100%;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:19px;background:transparent;color:#333;text-decoration:none;font:600 11px 'Instrument Sans',sans-serif}.mobile-nav-item span{font-size:23px;line-height:1}.mobile-nav-item.home{background:#ff6a00;color:#0b0b0c}.mobile-nav-item[aria-expanded='true']{color:#e85d00}.mobile-nav-group{position:relative;min-width:0}.mobile-dropdown{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);width:200px;max-width:85vw;padding:8px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0003}.mobile-nav-group:last-child .mobile-dropdown{left:auto;right:0;transform:none}.mobile-dropdown[hidden]{display:none}.mobile-dropdown a{display:block;padding:12px;color:#0b0b0c;text-decoration:none;font-size:14px}.mobile-dropdown a+a{border-top:1px solid #eee}}
+  @media(max-width:700px){.mobile-nav-group{position:static}.mobile-dropdown,.mobile-nav-group:last-child .mobile-dropdown{left:0;right:0;bottom:calc(100% + 10px);width:100%;max-width:none;transform:none}}
+</style>
+<script>
+  const nav = document.querySelector<HTMLElement>('.mobile-nav');
+  const toggles = nav?.querySelectorAll<HTMLButtonElement>('button[aria-controls]');
+  toggles?.forEach((button) => button.addEventListener('click', () => {
+    const opening = button.getAttribute('aria-expanded') !== 'true';
+    toggles.forEach((other) => { other.setAttribute('aria-expanded', 'false'); const panel = document.getElementById(other.getAttribute('aria-controls') || ''); if (panel) panel.hidden = true; });
+    if (opening) { button.setAttribute('aria-expanded', 'true'); const panel = document.getElementById(button.getAttribute('aria-controls') || ''); if (panel) panel.hidden = false; }
+  }));
+  document.addEventListener('click', (event) => { if (nav && !nav.contains(event.target as Node)) toggles?.forEach((button) => { button.setAttribute('aria-expanded', 'false'); const panel = document.getElementById(button.getAttribute('aria-controls') || ''); if (panel) panel.hidden = true; }); });
+</script>

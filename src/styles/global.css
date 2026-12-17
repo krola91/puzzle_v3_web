@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@font-face{font-family:Manrope;src:url('/fonts/manrope/Manrope-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope/Manrope-Medium.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope/Manrope-SemiBold.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope/Manrope-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope/Manrope-ExtraBold.woff2') format('woff2');font-style:normal;font-weight:800;font-display:swap}
+:root{--color-orange:#FF6A00;--color-white:#FFFFFF;--color-black:#000000;--color-ink:#0B0B0C;--color-gray:#6B6B6B;--color-orange-dark:#E85D00;--color-cream:#F5F3EF}
+h1,h2,h3,h4,h5,h6,button,.button{font-family:Manrope,sans-serif}
+:root{font-family:"Instrument Sans",sans-serif;color:var(--color-ink);background:var(--color-cream);font-synthesis:none;scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0}a{color:inherit}.container{width:min(100% - 3rem,1200px);margin-inline:auto}.skip-link{position:absolute;top:-4rem;left:1rem;z-index:10;background:var(--color-ink);color:var(--color-white);padding:.8rem}.skip-link:focus{top:1rem}.site-header{border-bottom:1px solid var(--color-gray)}.navigation{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-size:1.35rem;font-weight:800;letter-spacing:-.07em;text-decoration:none}.brand span{color:var(--color-orange)}.nav-link{font-size:.85rem;font-weight:700;text-decoration:none}.nav-link span{margin-left:.5rem}.hero{position:relative;overflow:hidden;min-height:620px;display:flex;flex-direction:column;justify-content:space-between;background:var(--color-cream)}.hero-content{position:relative;z-index:1;padding-block:110px 100px}.eyebrow,.section-label{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.eyebrow{display:flex;align-items:center;gap:.6rem}.eyebrow span{width:8px;height:8px;background:var(--color-orange);border-radius:50%}h1,h2,p{margin-top:0}h1{font-size:clamp(3.4rem,8vw,7.5rem);line-height:.98;letter-spacing:-.075em;margin:2rem 0}h1 em{font-family:Manrope,sans-serif;font-weight:400;color:var(--color-orange)}.hero-description{max-width:430px;color:var(--color-gray);font-size:1.1rem;line-height:1.7}.button{display:inline-flex;gap:3rem;align-items:center;padding:1.1rem 1.3rem;background:var(--color-black);color:white;text-decoration:none;font-size:.85rem;font-weight:700;margin-top:1.5rem}.button:hover{background:var(--color-orange-dark)}.hero-decoration{position:absolute;right:-8%;top:12%;width:43vw;aspect-ratio:1;border:1px solid var(--color-gray);border-radius:50%;display:grid;place-items:center}.hero-decoration:before{content:'';position:absolute;inset:12%;border:1px solid var(--color-gray);border-radius:50%}.hero-decoration span{font-size:clamp(8rem,20vw,19rem);line-height:1;color:var(--color-orange)}.hero-bottom{display:flex;justify-content:space-between;gap:1rem;padding-block:1.5rem;border-top:1px solid var(--color-gray);font-size:.62rem;letter-spacing:.13em;font-weight:700;color:var(--color-gray)}.intro{display:grid;grid-template-columns:1fr 2fr;gap:3rem;padding-block:110px}.section-label{color:var(--color-orange)}.intro h2{max-width:700px;font-size:clamp(2.4rem,5vw,4.5rem);line-height:1;letter-spacing:-.06em;margin-bottom:1.5rem}.intro div p{max-width:580px;color:var(--color-gray);line-height:1.8}.site-footer{border-top:1px solid var(--color-gray)}.footer-content{min-height:100px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.footer-content p{margin:0;color:var(--color-gray);font-size:.8rem}@media(max-width:700px){.container{width:min(100% - 2rem,1200px)}.navigation{min-height:70px}.hero{min-height:570px}.hero-content{padding-block:90px 80px}.hero-decoration{width:70vw;right:-35%;top:15%;opacity:.65}.hero-description{max-width:310px}.intro{grid-template-columns:1fr;gap:1rem;padding-block:75px}.footer-content{min-height:90px}}
+
+/* El hero es provisional; el encabezado transparente se superpone sobre él. */
+.hero{background:var(--color-ink);color:var(--color-white)}
+.hero-content{padding-top:170px}
+.hero-description{color:var(--color-cream)}
+.hero-bottom{color:var(--color-cream)}
+@media(max-width:700px){.hero-content{padding-top:140px}}
+
+/* From Uiverse.io by Creatlydev - https://uiverse.io/Creatlydev/silly-cat-86
+   MIT License, Copyright (c) Creatlydev (Samir Yangua Ruiz) */
+.button-motion { transition: background-color .3s, color .3s; }
+.button-motion .button-icon { position: relative; display: inline-grid; place-items: center; flex-shrink: 0; overflow: hidden; }
+.button-icon__arrow { display: block; transition: transform .3s ease-in-out; }
+.button-icon__arrow--copy { position: absolute; transform: translate(-150%, 150%); }
+.button-motion:hover .button-icon__arrow:first-child, .button-motion:focus-visible .button-icon__arrow:first-child { transform: translate(150%, -150%); }
+.button-motion:hover .button-icon__arrow--copy, .button-motion:focus-visible .button-icon__arrow--copy { transform: translate(0); transition-delay: .1s; }
+.button.button-motion:hover, .button.button-motion:focus-visible { background: var(--color-white); color: var(--color-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .button-motion, .button-icon__arrow { transition: none; }
+}
+.button-motion .button-icon__arrow { width: 18px; height: 18px; object-fit: contain; }
+.button.button-motion:hover .button-icon__arrow--copy, .button.button-motion:focus-visible .button-icon__arrow--copy { filter: brightness(0); }
+.button-motion .button-icon__arrow:first-child { rotate: -45deg; }

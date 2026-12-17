@@ -1,0 +1,47 @@
+<style is:global>
+  @media(max-width:700px){html,body{max-width:100%;overflow-x:clip}body{padding-bottom:95px}.site-header{display:none!important}.mobile-slider{position:relative;min-width:0}.mobile-slider-viewport{overflow:hidden;min-width:0}.mobile-slider .mobile-slider-track{display:flex!important;gap:0!important;grid-template-columns:none!important;transition:transform .38s ease;will-change:transform}.mobile-slider .mobile-slider-track>*{flex:0 0 100%;width:100%;min-width:0;box-sizing:border-box}.mobile-slider-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:16px}.mobile-slider-controls button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #d6d3ce;border-radius:50%;background:#fff;color:#0b0b0c;font-size:20px}.mobile-slider-controls span{font:600 13px 'Instrument Sans',sans-serif;color:#6b6b6b}.mobile-slider .commitment{grid-template-columns:1fr;gap:12px}.mobile-slider .commitment p{grid-column:auto}.mobile-slider .ai-point{border-bottom:1px solid #dedede}.table-scroll{overflow:visible!important}.table-scroll table,.table-scroll tbody,.table-scroll tr,.table-scroll td{display:block;min-width:0;width:100%}.table-scroll thead{display:none}.table-scroll tr{padding:12px 0;border-bottom:1px solid #29292b}.table-scroll td{display:flex;justify-content:space-between;gap:15px;text-align:right!important;padding:5px 0;border:0}.table-scroll td:before{content:attr(data-label);color:#a8aeb9;text-align:left}.table-scroll td:first-child{font-weight:700}.table-scroll td:first-child:before{content:'Canal'}.faq-question>span:first-child{max-width:calc(100% - 48px)}.faq-answer{margin:12px 0}.diagnosis-options .diagnosis-result{margin:0 0 10px;padding:25px 20px}.diagnosis-options .diagnosis-result .result-cta{white-space:normal}.mobile-nav-item:focus-visible,.mobile-slider-controls button:focus-visible{outline:2px solid #ff6a00;outline-offset:2px}}
+  @media(prefers-reduced-motion:reduce){.mobile-slider .mobile-slider-track{transition:none}}
+</style>
+<script>
+  const mobile = window.matchMedia('(max-width: 700px)');
+  const selectors = ['.problem-cards', '.sales-grid', '.team-grid', '.agency-difference-grid', '.projects-grid', '.dashboard-metrics', '.investment-features', '.ai-grid', '.commitments-list'];
+  const sliders: { track: HTMLElement; viewport: HTMLElement; wrapper: HTMLElement; controls: HTMLElement; originals: HTMLElement[]; refresh: () => void }[] = [];
+  selectors.forEach((selector) => {
+    const track = document.querySelector<HTMLElement>(selector); if (!track || track.children.length < 3) return;
+    const originals = Array.from(track.children) as HTMLElement[];
+    const wrapper = document.createElement('div'); wrapper.className = 'mobile-slider';
+    const viewport = document.createElement('div'); viewport.className = 'mobile-slider-viewport';
+    track.before(wrapper); wrapper.append(viewport); viewport.append(track); track.classList.add('mobile-slider-track');
+    const controls = document.createElement('div'); controls.className = 'mobile-slider-controls';
+    const prev = document.createElement('button'); prev.type = 'button'; prev.setAttribute('aria-label','Tarjeta anterior'); prev.textContent = '‹';
+    const counter = document.createElement('span'); const next = document.createElement('button'); next.type = 'button'; next.setAttribute('aria-label','Tarjeta siguiente'); next.textContent = '›';
+    controls.append(prev,counter,next); wrapper.append(controls);
+    let index = 1; let active = false; let busy = false; let startX = 0;
+    const refresh = () => {
+      if (mobile.matches && !active) {
+        active = true; const before = originals[originals.length - 1].cloneNode(true) as HTMLElement; const after = originals[0].cloneNode(true) as HTMLElement;
+        [before,after].forEach((clone) => { clone.dataset.sliderClone = 'true'; clone.setAttribute('aria-hidden','true'); clone.querySelectorAll('a,button,input').forEach((el) => el.setAttribute('tabindex','-1')); });
+        track.prepend(before); track.append(after); index = 1; track.style.transition = 'none'; track.style.transform = 'translateX(-100%)'; void track.offsetWidth; track.style.transition = ''; update();
+      } else if (!mobile.matches && active) {
+        active = false; track.querySelectorAll(':scope > [data-slider-clone]').forEach((el) => el.remove()); track.style.transform = ''; track.style.transition = ''; originals.forEach((el) => { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); });
+      }
+      controls.hidden = !mobile.matches;
+    };
+    const update = () => { const current = (index - 1 + originals.length) % originals.length; counter.textContent = `${current + 1} / ${originals.length}`; originals.forEach((el,i) => { el.toggleAttribute('inert', i !== current); el.setAttribute('aria-hidden', String(i !== current)); }); };
+    const move = (direction: number) => { if (!active || busy) return; busy = true; index += direction; track.style.transform = `translateX(-${index * 100}%)`; update(); window.setTimeout(() => { if (index === 0 || index === originals.length + 1) { index = index === 0 ? originals.length : 1; track.style.transition = 'none'; track.style.transform = `translateX(-${index * 100}%)`; void track.offsetWidth; track.style.transition = ''; } busy = false; }, 400); };
+    prev.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1));
+    viewport.addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; }, { passive:true }); viewport.addEventListener('touchend', (event) => { const distance = event.changedTouches[0].clientX - startX; if (Math.abs(distance) > 45) move(distance < 0 ? 1 : -1); }, { passive:true });
+    sliders.push({track,viewport,wrapper,controls,originals,refresh}); refresh();
+  });
+  mobile.addEventListener('change', () => sliders.forEach((slider) => slider.refresh()));
+  const table = document.querySelector<HTMLTableElement>('.table-scroll table');
+  if (table) { const labels = Array.from(table.querySelectorAll('th')).map((th) => th.textContent || ''); table.querySelectorAll('tbody tr').forEach((row) => row.querySelectorAll('td').forEach((cell,i) => cell.setAttribute('data-label',labels[i] || ''))); }
+  const moveResponses = () => {
+    const faqList = document.querySelector('.faq-list'); const faqAnswer = document.querySelector<HTMLElement>('.faq-answer'); const faqLayout = document.querySelector('.faq-layout');
+    const options = document.querySelector('.diagnosis-options'); const result = document.querySelector<HTMLElement>('.diagnosis-result'); const diagnosisLayout = document.querySelector('.diagnosis-layout');
+    if (mobile.matches) { const selectedFaq = faqList?.querySelector('[aria-pressed="true"]'); if (selectedFaq && faqAnswer) selectedFaq.after(faqAnswer); const selectedOption = options?.querySelector('[aria-pressed="true"]'); if (selectedOption && result) selectedOption.after(result); }
+    else { if (faqLayout && faqAnswer) faqLayout.append(faqAnswer); if (diagnosisLayout && result) diagnosisLayout.append(result); }
+  };
+  document.querySelectorAll('.faq-question,.diagnosis-option').forEach((button) => { button.addEventListener('click', () => requestAnimationFrame(moveResponses)); button.addEventListener('pointerenter', () => { if (mobile.matches) requestAnimationFrame(moveResponses); }); });
+  mobile.addEventListener('change',moveResponses); moveResponses();
+</script>

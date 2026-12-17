@@ -1,0 +1,80 @@
+<style is:global>
+  .heading-character { opacity: 0; }
+  .heading-character.is-written { opacity: 1; }
+</style>
+
+<script>
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        const characters = entry.target.querySelectorAll<HTMLElement>('.heading-character');
+        let index = 0;
+        const write = () => {
+          if (index >= characters.length) {
+            characters.forEach((character) => {
+              if (entry.target.contains(character)) character.replaceWith(document.createTextNode(character.textContent || ''));
+            });
+            entry.target.dispatchEvent(new Event('heading-written'));
+            return;
+          }
+          characters[index].classList.add('is-written');
+          index++;
+          window.setTimeout(write, 55);
+        };
+        write();
+      });
+    }, { threshold: .15 });
+
+    document.querySelectorAll<HTMLElement>('main h1, main h2').forEach((heading) => {
+      const gradients = new Map<HTMLElement, { value: string; priority: string }>();
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          return node.parentElement?.closest('[aria-hidden="true"]') || !node.textContent?.trim()
+            ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        },
+      });
+      const nodes: Text[] = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+      nodes.forEach((node) => {
+        let element = node.parentElement;
+        let gradient = '';
+        while (element && heading.contains(element)) {
+          const background = getComputedStyle(element).backgroundImage;
+          if (background.includes('gradient(')) {
+            gradient = background;
+            if (!gradients.has(element)) gradients.set(element, { value: element.style.getPropertyValue('background-image'), priority: element.style.getPropertyPriority('background-image') });
+            break;
+          }
+          element = element.parentElement;
+        }
+        const fragment = document.createDocumentFragment();
+        for (const character of Array.from(node.data)) {
+          if (/\s/.test(character)) fragment.append(document.createTextNode(character));
+          else {
+            const span = document.createElement('span');
+            span.className = 'heading-character';
+            if (gradient) {
+              span.style.backgroundImage = gradient;
+              span.style.backgroundClip = 'text';
+              span.style.setProperty('-webkit-background-clip', 'text');
+              span.style.setProperty('-webkit-text-fill-color', 'transparent');
+            }
+            span.textContent = character;
+            fragment.append(span);
+          }
+        }
+        node.replaceWith(fragment);
+      });
+      gradients.forEach((_original, element) => element.style.setProperty('background-image', 'none'));
+      heading.addEventListener('heading-written', () => {
+        gradients.forEach((original, element) => {
+          if (original.value) element.style.setProperty('background-image', original.value, original.priority);
+          else element.style.removeProperty('background-image');
+        });
+      }, { once: true });
+      observer.observe(heading);
+    });
+  }
+</script>

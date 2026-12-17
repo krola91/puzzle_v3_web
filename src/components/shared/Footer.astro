@@ -1,0 +1,59 @@
+---
+import logo from '../../assets/images/shared/LOGO_PUZZLE.webp';
+import ButtonIcon from './ButtonIcon.astro';
+const services = [
+  { label: 'Google Ads', href: '/google-ads' }, { label: 'Publicidad en redes sociales', href: '/publicidad-en-redes' },
+  { label: 'Web, UX y CRO', href: '/web-ux-cro' }, { label: 'CRM y automatización', href: '/crm-y-automatizacion' },
+  { label: 'Inteligencia artificial', href: '/inteligencia-artificial' }, { label: 'SEO, GEO y contenidos', href: '/seo-geo-contenidos' },
+];
+const agency = [
+  { label: 'Consultoría estratégica', href: '/consultoria' }, { label: 'La agencia', href: '/la-agencia' },
+  { label: 'Casos de éxito', href: '/casos-de-exito' }, { label: 'Contacto', href: '/#contacto' },
+];
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-about"><a class="footer-logo" href="/" aria-label="Puzzle Marketing, inicio"><img src={logo.src} alt="Puzzle Marketing" width={logo.width} height={logo.height} /></a><p>Agencia de marketing digital en Alicante.<br />Marketing que se mide en ventas.</p><a class="footer-cta button-motion" href="/#contacto">Solicitar presupuesto <ButtonIcon /></a></div>
+      <div class="footer-column"><h3>Servicios</h3><ul>{services.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul></div>
+      <div class="footer-column"><h3>Agencia</h3><ul>{agency.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul></div>
+      <div class="footer-column"><h3>España</h3><ul><li><a href="tel:+34617490609">+34 617 49 06 09</a></li><li><a href="mailto:info@puzzlemarketing.es">info@puzzlemarketing.es</a></li><li>Cl. Bazán, 31, 03001 Alicante</li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© {new Date().getFullYear()} Puzzle Marketing · Alicante. Trabajamos en remoto para toda España y el resto del mundo.</p><div><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></div></div>
+    <p class="footer-slogan" aria-label="Cada pieza, en su sitio."><span class="slogan-white" aria-hidden="true">Cada pieza, </span><span class="slogan-accent" aria-hidden="true">en su sitio.</span></p>
+  </div>
+</footer>
+<style>
+  .site-footer{position:relative;overflow:hidden;background:#09090a;color:#fff;border:0}
+  .site-footer:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle 220px at var(--glow-x,50%) var(--glow-y,50%),rgba(255,106,0,.2),transparent 100%);filter:blur(32px);transition:opacity .3s}
+  .site-footer.has-glow:before{opacity:1}.footer-inner{position:relative;max-width:1600px;margin:auto;padding:clamp(45px,5vw,75px) clamp(24px,4vw,60px) 35px}
+  .footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px}.footer-logo{display:inline-block;width:145px;max-width:100%}.footer-logo img{display:block;width:100%;height:auto}
+  .footer-about p,.footer-column li{color:#a8aeb9;font-size:14px;line-height:1.6}.footer-about p{margin:18px 0}.footer-column h3{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#ff6a00;margin:0 0 16px}.footer-column ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.footer-column a,.footer-bottom a{color:inherit;text-decoration:none}.footer-column a:hover,.footer-column a:focus-visible,.footer-bottom a:hover,.footer-bottom a:focus-visible{color:#ff6a00}
+  .footer-cta{display:inline-flex;align-items:center;gap:14px;background:#ff6a00;color:#0b0b0c;border-radius:50px;padding:6px 6px 6px 18px;text-decoration:none;font:700 13px Manrope,sans-serif}.footer-cta:hover,.footer-cta:focus-visible{background:#fff}.footer-cta :global(.button-icon){width:34px;height:34px;border-radius:50%;background:#0b0b0c}.footer-cta :global(.button-icon__arrow--copy){filter:none}
+  .footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #252527;color:#a8aeb9;margin-top:50px;padding-top:22px;font-size:11px;line-height:1.5}.footer-bottom p{margin:0}
+  .footer-slogan{font:800 clamp(44px,7.8vw,120px)/1.05 Manrope,sans-serif;letter-spacing:-.065em;margin:clamp(65px,8vw,125px) 0 0;min-height:1.1em}.slogan-accent{background:linear-gradient(100deg,#e85d00,#ffb77e);background-clip:text;-webkit-background-clip:text;color:transparent}
+  @media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:35px}.footer-bottom{flex-direction:column}.footer-slogan{font-size:clamp(44px,9vw,80px)}}
+  @media(max-width:500px){.footer-inner{padding:45px 20px 35px}.footer-grid{gap:30px 18px}.footer-about{grid-column:1/-1}.footer-column li{font-size:13px;overflow-wrap:anywhere}.footer-slogan{margin-top:65px;font-size:clamp(42px,10vw,65px)}}
+  @media(prefers-reduced-motion:reduce){.site-footer:before{transition:none}}
+</style>
+<script>
+  const footer = document.querySelector<HTMLElement>('.site-footer');
+  if (footer && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    footer.addEventListener('pointermove', (event) => { const bounds = footer.getBoundingClientRect(); footer.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); footer.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+    footer.addEventListener('pointerenter', () => footer.classList.add('has-glow'));
+    footer.addEventListener('pointerleave', () => footer.classList.remove('has-glow'));
+  }
+  const slogan = footer?.querySelector<HTMLElement>('.footer-slogan');
+  const first = slogan?.querySelector<HTMLElement>('.slogan-white');
+  const second = slogan?.querySelector<HTMLElement>('.slogan-accent');
+  if (slogan && first && second && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const firstText = first.textContent || ''; const secondText = second.textContent || '';
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect(); let index = 0; first.textContent = ''; second.textContent = '';
+        const write = () => { index++; first.textContent = firstText.slice(0, index); second.textContent = secondText.slice(0, Math.max(0, index - firstText.length)); if (index < firstText.length + secondText.length) window.setTimeout(write, 70); };
+        write();
+      }
+    }, { threshold: .2 }); observer.observe(slogan);
+  }
+</script>

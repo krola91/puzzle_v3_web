@@ -1,0 +1,50 @@
+---
+import ButtonIcon from '../shared/ButtonIcon.astro';
+const points = [
+  { prefix: 'Antes de', accent: 'invertir', text: 'Simulamos contactos, coste y ventas con datos de tu sector y tu zona. Sabes qué puedes esperar antes de gastar un euro.' },
+  { prefix: 'En las', accent: 'pujas', text: 'Devolvemos a Google y Meta tus ventas reales, para que su IA busque clientes y no clics.' },
+  { prefix: 'En la', accent: 'creatividad', text: 'Más versiones de cada anuncio a prueba cada semana. El equipo decide cuál sale y cuál se retira.' },
+  { prefix: 'En la', accent: 'respuesta', text: 'Un agente atiende y agenda a cualquier hora, y deja cada contacto en tu CRM con la campaña que lo trajo.' },
+];
+---
+<section class="ai-section" aria-labelledby="ai-title">
+  <div class="ai-inner">
+    <p class="ai-eyebrow">IA en tus campañas</p>
+    <h2 id="ai-title">Tus clientes ya preguntan a la IA.<br /><span>Tus campañas tienen que estar ahí.</span></h2>
+    <p class="ai-intro">Usamos inteligencia artificial en cuatro puntos de tus campañas, siempre con una persona al<br class="desktop-break" /> mando y con tus ventas como única medida.</p>
+    <div class="ai-grid">{points.map((point, index) => <article class="ai-point"><span class="ai-number">{String(index + 1).padStart(2,'0')}</span><div><h3>{point.prefix} <span>{point.accent}</span></h3><p>{point.text}</p></div></article>)}</div>
+    <div class="ai-banner"><div><p class="banner-eyebrow">Nuevo · ChatGPT Ads</p><h3>Publicidad en <span>ChatGPT</span></h3><p>ChatGPT Ads está disponible en España. Valoramos si encaja con tu comprador, qué mensaje<br class="desktop-break" /> probar y qué consultas pueden vincularse al anuncio.</p></div><a class="ai-cta button-motion" href="/inteligencia-artificial">Ver IA y ChatGPT Ads <ButtonIcon /></a></div>
+  </div>
+</section>
+<style>
+  .ai-section{background:#fff;color:#0b0b0c;padding:clamp(70px,7vw,110px) 24px}
+  .ai-inner{max-width:1330px;margin:auto}
+  .ai-eyebrow,.banner-eyebrow{text-transform:uppercase;font-weight:700;letter-spacing:.14em;font-size:11px;margin:0 0 18px}.ai-eyebrow{color:#e85d00}
+  .ai-section h2{font-size:clamp(40px,4.6vw,67px);font-weight:800;line-height:1.06;letter-spacing:-.065em;margin:0 0 22px}
+  .ai-section h2 span{background:linear-gradient(100deg,#e85d00,#ffb77e);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .ai-intro{font-size:16px;color:#6b6b6b;line-height:1.55;margin:0 0 40px}
+  .ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:55px}
+  .ai-point{display:flex;gap:20px;border-top:1px solid #dedede;padding:30px 0;min-width:0}
+  .ai-point:nth-last-child(-n+2){border-bottom:1px solid #dedede}
+  .ai-number{flex:none;color:#e85d00;font:400 clamp(48px,4.5vw,64px)/.95 Manrope,sans-serif;letter-spacing:-.05em}
+  .ai-point h3{font-size:clamp(26px,2.6vw,39px);font-weight:800;line-height:1.1;letter-spacing:-.055em;margin:0 0 12px;transform-origin:left center;transition:transform .3s ease}
+  .ai-point h3:hover{transform:scale(1.04)}.ai-point h3 span{color:#e85d00}
+  .ai-point p{color:#6b6b6b;font-size:16px;line-height:1.55;margin:0;max-width:490px}
+  .ai-banner{display:flex;align-items:center;justify-content:space-between;gap:25px;background:#ff6a00;border-radius:30px;margin:45px 20px 0;padding:clamp(30px,4vw,50px)}
+  .banner-eyebrow{color:#0b0b0c;margin-bottom:14px}.ai-banner h3{font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-.055em;font-weight:800;margin:0 0 12px}.ai-banner h3 span{color:#fff}
+  .ai-banner p:last-child{font-size:16px;line-height:1.5;margin:0}
+  .ai-cta{display:inline-flex;align-items:center;justify-content:space-between;flex:none;gap:16px;border-radius:50px;background:#0b0b0c;color:#fff;padding:6px 6px 6px 21px;text-decoration:none;font:700 13px Manrope,sans-serif}
+  .ai-cta:hover,.ai-cta:focus-visible{background:#fff;color:#0b0b0c}.ai-cta :global(.button-icon){width:36px;height:36px;border-radius:50%;background:#ff6a00}.ai-cta :global(.button-icon__arrow:first-child){filter:brightness(0)}
+  @media(prefers-reduced-motion:no-preference){.js-reveal h2{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s ease}.js-reveal h2.is-visible{opacity:1;transform:translateY(0)}}
+  @media(max-width:800px){.ai-section{padding:65px 20px}.ai-section h2{font-size:clamp(38px,8vw,60px)}.desktop-break{display:none}.ai-grid{grid-template-columns:1fr}.ai-point:nth-last-child(2){border-bottom:0}.ai-point{gap:16px;padding:25px 0}.ai-point h3{font-size:clamp(26px,6vw,36px)}.ai-banner{margin:35px 0 0;align-items:flex-start;flex-direction:column;border-radius:24px}.ai-banner p:last-child{font-size:15px}}
+  @media(prefers-reduced-motion:reduce){.ai-point h3,.ai-cta{transition:none}}
+</style>
+<script>
+  const section = document.querySelector('.ai-section');
+  const title = section?.querySelector('h2');
+  if (section && title && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    section.classList.add('js-reveal');
+    const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { title.classList.add('is-visible'); observer.disconnect(); } }, { threshold: .15 });
+    observer.observe(title);
+  }
+</script>

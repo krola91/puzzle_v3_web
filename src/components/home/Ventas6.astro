@@ -1,0 +1,69 @@
+---
+import google from '../../assets/images/INICIO/imagen_24_1.webp';
+import social from '../../assets/images/INICIO/imagen_25_2.webp';
+import web from '../../assets/images/INICIO/imagen_26_3.webp';
+import crm from '../../assets/images/INICIO/imagen_27_4.webp';
+import ai from '../../assets/images/INICIO/imagen_28_5.webp';
+import consulting from '../../assets/images/INICIO/imagen_29_6.webp';
+const services = [
+  { title: 'Google Ads', image: google, text: 'Quien busca en Google ya ha decidido comprar; solo le falta elegir a quién. Gestionamos Búsqueda, Performance Max, Shopping y YouTube en tu cuenta y devolvemos a Google tus ventas reales para que puje por clientes.', tags: ['Búsqueda', 'PMax', 'YouTube'], link: 'Ver Google Ads', href: '/google-ads' },
+  { title: 'Publicidad en redes sociales', image: social, text: 'La demanda se crea con piezas que merecen verse. Producimos la creatividad con equipo audiovisual propio, la probamos cada semana en Meta, TikTok, LinkedIn y YouTube y medimos cuál acaba en venta.', tags: ['Meta', 'TikTok', 'LinkedIn'], link: 'Ver redes sociales', href: '/publicidad-en-redes' },
+  { title: 'Web, UX y CRO', image: web, text: 'El tráfico ya lo pagas; falta que convierta. Páginas de destino por campaña, mapas de calor, grabaciones y pruebas A/B para sacar más clientes del mismo presupuesto, con cada formulario conectado a tu CRM.', tags: ['Diseño web', 'CRO', 'Analítica'], link: 'Ver web, UX y CRO', href: '/web-ux-cro' },
+  { title: 'CRM y automatización', image: crm, text: 'Un contacto sin respuesta es dinero perdido. Conectamos HubSpot, HighLevel o Kommo con tus campañas: respuesta en minutos, seguimiento automático hasta el cierre y cada venta con la campaña que la trajo.', tags: ['CRM', 'Avisos', 'Seguimiento'], link: 'Ver CRM y automatización', href: '/crm-y-automatizacion' },
+  { title: 'Inteligencia artificial', image: ai, text: 'IA donde mueve un número: simulación de resultados antes de invertir, pujas alimentadas con tus ventas, agente que atiende y agenda a cualquier hora, y anuncios en ChatGPT. Siempre con una persona al mando.', tags: ['ChatGPT Ads', 'Agente IA'], link: 'Ver inteligencia artificial', href: '/inteligencia-artificial' },
+  { title: 'Consultoría estratégica', image: consulting, text: 'Para empresas con equipo propio o varias agencias. Diagnóstico con tus datos, estrategia y una hoja de ruta a 90 días y 12 meses con responsable, presupuesto y KPI, revisada cada mes con dirección.', tags: ['Diagnóstico', 'Hoja de ruta', 'KPI'], link: 'Ver consultoría estratégica', href: '/consultoria' },
+];
+---
+<section class="sales" aria-labelledby="sales-title">
+  <div class="sales-inner">
+    <div class="sales-heading"><h2 id="sales-title">Seis piezas.<br /><span>Un objetivo: ventas.</span></h2><p>Cada una se contrata sola. Todas se miden igual.</p></div>
+    <div class="sales-grid">
+      {services.map((service, i) => <article class="service-card"><div class="service-image"><img src={service.image.src} alt="" width={service.image.width} height={service.image.height} loading="lazy" /><span class="service-number">{String(i + 1).padStart(2,'0')}</span><a class="service-arrow" href={service.href} aria-label={`Conocer ${service.title}`}>↗</a></div><div class="service-body"><h3>{service.title}</h3><p>{service.text}</p><div class="service-tags">{service.tags.map((tag) => <span>{tag}</span>)}</div><a class="service-link" href={service.href}>{service.link} <span aria-hidden="true">›</span></a></div></article>)}
+    </div>
+    <div class="sales-footer"><p>¿Y el tráfico que no se paga? SEO, GEO y contenidos para que te encuentren Google y los asistentes de IA.</p><a href="/seo-geo-contenidos">SEO, GEO y contenidos <span aria-hidden="true">›</span></a></div>
+  </div>
+</section>
+<style>
+  .sales{background:#fff;padding:20px}
+  .sales-inner{max-width:1600px;margin:auto;background:#f5f3ef;border-radius:32px;padding:clamp(30px,4vw,65px)}
+  .sales-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:38px}
+  .sales-heading h2{font-size:clamp(40px,4.5vw,68px);line-height:1.03;letter-spacing:-.065em;font-weight:800;margin:0}
+  .sales-heading h2 span{background:linear-gradient(100deg,#e85d00,#ffbd8b);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .sales-heading p{color:#6b6b6b;font-size:16px;margin:0 0 5px}
+  .sales-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:14px;perspective:1100px}
+  .service-card{position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;background:#fff;border-radius:22px;transition:transform .45s ease,box-shadow .45s ease;transform-style:preserve-3d}
+  .service-card:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle 160px at var(--glow-x,50%) var(--glow-y,50%),rgba(255,106,0,.25),transparent 100%);filter:blur(22px);transition:opacity .3s;z-index:1}
+  .service-card.is-hovered{transform:rotateX(3deg) rotateY(3deg);box-shadow:0 18px 36px #0002}
+  .service-card.is-hovered:after{opacity:1}
+  .service-image{position:relative;height:clamp(145px,13vw,205px);flex:none;overflow:hidden;background:#222}
+  .service-image img{width:100%;height:100%;object-fit:cover;display:block}
+  .service-number{position:absolute;top:9px;left:17px;color:#fff;font:400 36px/1 Manrope,sans-serif}
+  .service-arrow{position:absolute;top:12px;right:14px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#ff6a00;color:#0b0b0c;font-size:25px;line-height:1;text-decoration:none;transition:background-color .3s,color .3s}
+  .service-card:hover .service-arrow,.service-card:focus-within .service-arrow{background:#0b0b0c;color:#fff}
+  .service-body{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:24px}
+  .service-body h3{font-size:clamp(18px,1.4vw,22px);font-weight:800;line-height:1.15;letter-spacing:-.045em;margin:0 0 12px}
+  .service-body p{font-size:14px;line-height:1.55;color:#6b6b6b;margin:0 0 16px}
+  .service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .service-tags span{display:inline-block;background:#f5f3ef;border-radius:50px;padding:6px 10px;font-size:11px;font-weight:700;line-height:1;transition:background-color .25s,color .25s}
+  .service-tags span:hover{background:#ff6a00;color:#0b0b0c}
+  .service-link{font-size:13px;font-weight:700;text-decoration:none;margin-top:12px}.service-link:hover,.sales-footer a:hover{color:#e85d00}.service-link span,.sales-footer a span{margin-left:4px}
+  .sales-footer{display:flex;justify-content:space-between;gap:24px;align-items:center;margin-top:45px;font-size:13px}.sales-footer p{color:#6b6b6b;margin:0}.sales-footer a{font-weight:700;text-decoration:none;white-space:nowrap}
+  @media(prefers-reduced-motion:no-preference){.js-reveal .sales-heading h2{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s ease}.js-reveal .sales-heading h2.is-visible{opacity:1;transform:translateY(0)}}
+  @media(max-width:900px){.sales-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sales-heading{align-items:start;flex-direction:column}.sales-heading p{margin:0}.service-image{height:180px}}
+  @media(max-width:600px){.sales{padding:12px}.sales-inner{padding:32px 18px;border-radius:26px}.sales-heading h2{font-size:clamp(38px,9vw,58px)}.sales-grid{grid-template-columns:1fr}.service-image{height:180px}.sales-footer{align-items:start;flex-direction:column;gap:14px;margin-top:30px}}
+  @media(prefers-reduced-motion:reduce){.service-card,.service-card:after,.service-tags span{transition:none}.service-card.is-hovered{transform:none}}
+</style>
+<script>
+  const sales = document.querySelector<HTMLElement>('.sales');
+  if (sales && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    sales.querySelectorAll<HTMLElement>('.service-card').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+  if (sales && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const title = sales.querySelector('.sales-heading h2'); sales.classList.add('js-reveal');
+    if (title) { const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { title.classList.add('is-visible'); observer.disconnect(); } }, { threshold: .15 }); observer.observe(title); }
+  }
+</script>

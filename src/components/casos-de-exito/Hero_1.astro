@@ -1,0 +1,19 @@
+---
+import udima from '../../assets/images/INICIO/imagen_23_08_udima_gris 1.webp';
+import eset from '../../assets/images/INICIO/imagen_22_07_eset_gris 1.webp';
+import roig from '../../assets/images/INICIO/imagen_21_06_roig_arena_gris 1.webp';
+import ridere from '../../assets/images/INICIO/imagen_20_05_ridere_gris 1.webp';
+import elcano from '../../assets/images/INICIO/imagen_19_04_elcano_gris 1.webp';
+import espai from '../../assets/images/INICIO/imagen_18_03_espai_gris 1.webp';
+import proinbeni from '../../assets/images/INICIO/imagen_17_02_proinbeni_gris 1.webp';
+import trivo from '../../assets/images/INICIO/imagen_16_01_trivo_gris 1.webp';
+interface Props { contact?: boolean; }
+const { contact = false } = Astro.props;
+const brands = [{image:udima,name:'UDIMA'},{image:eset,name:'ESET'},{image:roig,name:'Roig Arena'},{image:ridere,name:'Ridere'},{image:elcano,name:'Elcano'},{image:espai,name:'Espai'},{image:proinbeni,name:'Proinbeni'},{image:trivo,name:'Trivo'}];
+---
+<section class="success-hero" aria-labelledby="success-title"><div class="success-hero-inner"><p class="eyebrow">{contact ? 'Contacto' : 'Casos de éxito'}</p>{contact ? <h1 id="success-title"><span>¿Hablamos de <span class="gradient inline">tu</span></span><span class="gradient">proyecto?</span></h1> : <h1 id="success-title"><span>Resultados medidos.</span><span class="gradient">Con fecha y</span><span class="gradient">plataforma.</span></h1>}<p class="success-description">{contact ? 'Cuéntanos qué quieres mejorar. Si podemos ayudarte, te explicamos el siguiente paso. Si no, también te lo diremos.' : 'Qué hicimos, en qué plataforma y qué cambió en el negocio.'}</p><div class="brands"><p>Marcas que ya miden sus resultados con Puzzle Marketing</p><div class="marquee"><div class="track">{[0,1].map((copy) => <ul aria-hidden={copy ? 'true' : undefined}>{brands.map((brand) => <li><img src={brand.image.src} alt={brand.name} width={brand.image.width} height={brand.image.height} loading="lazy" /></li>)}</ul>)}</div></div></div></div></section>
+<style>
+.success-hero h1 span.inline{display:inline}.success-description{max-width:620px}
+.success-hero{overflow:hidden;background:radial-gradient(ellipse 60% 45% at 50% 100%,#803000,transparent 75%),#101010;color:#fff;text-align:center}.success-hero-inner{max-width:1300px;margin:auto;padding:clamp(160px,18vh,230px) 24px 55px}.eyebrow,.brands>p{display:block;text-transform:uppercase;font-weight:700;letter-spacing:.14em;font-size:11px}.eyebrow{color:#ff6a00;margin:0 0 30px}.success-hero h1{font-size:clamp(48px,6vw,94px);font-weight:800;line-height:1.02;letter-spacing:-.065em;margin:0}.success-hero h1 span{display:block}.gradient{background:linear-gradient(100deg,#ff6a00,#ffb77e);background-clip:text;-webkit-background-clip:text;color:transparent}.success-description{font-size:16px;line-height:1.5;color:#d3d3d3;margin:30px auto 0}.brands{margin-top:55px}.brands>p{color:#aaa;margin:0 0 25px}.marquee{overflow:hidden;border-radius:24px;background:#0007;backdrop-filter:blur(18px)}.track{display:flex;width:max-content;min-width:200%;animation:move 30s linear infinite}.track ul{display:flex;align-items:center;justify-content:space-around;gap:45px;flex:1;list-style:none;margin:0;padding:20px 30px}.track li{display:flex;justify-content:center;align-items:center;flex:0 0 110px;height:50px}.track img{max-width:110px;max-height:45px;width:auto;height:auto;object-fit:contain}@keyframes move{to{transform:translateX(-50%)}}@media(max-width:700px){.success-hero-inner{padding:120px 16px 30px}.success-hero h1{font-size:clamp(38px,9vw,60px)}.brands{margin-top:38px}.track ul{gap:25px;padding:14px 20px}.track li{flex-basis:85px;height:40px}.track img{max-width:85px;max-height:36px}}@media(prefers-reduced-motion:reduce){.track{animation:none}}
+</style>
+
