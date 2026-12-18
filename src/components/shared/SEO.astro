@@ -1,7 +1,9 @@
 ---
 import favicon from '../../assets/images/shared/favicon.webp';
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; homeSocial?: boolean; socialImage?: string; }
+const { title, description, homeSocial = false, socialImage } = Astro.props;
+const canonical = homeSocial && Astro.site ? new URL('/', Astro.site).href : undefined;
+const image = homeSocial && socialImage && Astro.site ? new URL(socialImage, Astro.site).href : undefined;
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,3 +14,22 @@ const { title, description } = Astro.props;
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <title>{title}</title>
+{homeSocial && canonical && <>
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Puzzle Marketing" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  {image && <>
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Símbolo de Puzzle Marketing" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content="Símbolo de Puzzle Marketing" />
+  </>}
+</>}
