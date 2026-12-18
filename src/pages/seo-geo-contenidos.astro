@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/seo-geo-contenidos/Hero_1.astro';
+import Experiencia from '../components/seo-geo-contenidos/Respuesta_2.astro';
+import PorQue from '../components/seo-geo-contenidos/PorQue_3.astro';
+import Servicios from '../components/seo-geo-contenidos/Servicios_4.astro';
+import Casos from '../components/seo-geo-contenidos/Casos_5.astro';
+import Llamado from '../components/seo-geo-contenidos/Llamado_6.astro';
+import Compromisos from '../components/seo-geo-contenidos/Compromisos_7.astro';
+import Proceso from '../components/seo-geo-contenidos/Proceso_8.astro';
+import Presupuesto from '../components/seo-geo-contenidos/Presupuesto_9.astro';
+import Piezas from '../components/seo-geo-contenidos/Piezas_10.astro';
+import Preguntas from '../components/seo-geo-contenidos/Preguntas_11.astro';
+import '../styles/paid-media.css';
+---
+<Layout title="Agencia SEO y GEO en Alicante | Puzzle Marketing" description="Trabajamos el SEO y el contenido de tu web desde Alicante. Priorizamos búsquedas de clientes y seguimos las consultas orgánicas y las menciones en IA."><Hero /><Experiencia /><PorQue /><Servicios /><Casos /><Llamado /><Compromisos /><Proceso /><Presupuesto /><Piezas /><Preguntas /></Layout>
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('.paid-glow').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+</script>

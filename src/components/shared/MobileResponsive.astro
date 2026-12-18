@@ -3,8 +3,9 @@
   @media(prefers-reduced-motion:reduce){.mobile-slider .mobile-slider-track{transition:none}}
 </style>
 <script>
+  import arrowIcon from '../../assets/images/shared/right-arrow.webp?url';
   const mobile = window.matchMedia('(max-width: 700px)');
-  const selectors = ['.problem-cards', '.sales-grid', '.team-grid', '.agency-difference-grid', '.projects-grid', '.dashboard-metrics', '.investment-features', '.ai-grid', '.commitments-list'];
+  const selectors = ['.problem-cards', '.sales-grid', '.team-grid', '.agency-difference-grid', '.projects-grid', '.paid-why-grid', '.paid-platform-grid', '.paid-process-grid', '.paid-related-grid', '.dashboard-metrics', '.investment-features', '.ai-grid', '.commitments-list'];
   const sliders: { track: HTMLElement; viewport: HTMLElement; wrapper: HTMLElement; controls: HTMLElement; originals: HTMLElement[]; refresh: () => void }[] = [];
   selectors.forEach((selector) => {
     const track = document.querySelector<HTMLElement>(selector); if (!track || track.children.length < 3) return;
@@ -13,8 +14,10 @@
     const viewport = document.createElement('div'); viewport.className = 'mobile-slider-viewport';
     track.before(wrapper); wrapper.append(viewport); viewport.append(track); track.classList.add('mobile-slider-track');
     const controls = document.createElement('div'); controls.className = 'mobile-slider-controls';
-    const prev = document.createElement('button'); prev.type = 'button'; prev.setAttribute('aria-label','Tarjeta anterior'); prev.textContent = '‹';
-    const counter = document.createElement('span'); const next = document.createElement('button'); next.type = 'button'; next.setAttribute('aria-label','Tarjeta siguiente'); next.textContent = '›';
+    const prev = document.createElement('button'); prev.type = 'button'; prev.setAttribute('aria-label','Tarjeta anterior');
+    const prevIcon = document.createElement('img'); prevIcon.src = arrowIcon; prevIcon.alt = ''; prevIcon.className = 'site-arrow-icon site-arrow-icon--left'; prev.append(prevIcon);
+    const counter = document.createElement('span'); const next = document.createElement('button'); next.type = 'button'; next.setAttribute('aria-label','Tarjeta siguiente');
+    const nextIcon = document.createElement('img'); nextIcon.src = arrowIcon; nextIcon.alt = ''; nextIcon.className = 'site-arrow-icon site-arrow-icon--right'; next.append(nextIcon);
     controls.append(prev,counter,next); wrapper.append(controls);
     let index = 1; let active = false; let busy = false; let startX = 0;
     const refresh = () => {

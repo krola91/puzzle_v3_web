@@ -1,0 +1,11 @@
+---
+const cards = [
+ {title:'GA4 y Tag Manager',text:'La base: eventos y conversiones bien definidos, sin duplicados, con nombres claros y documentados para que cualquiera de tu equipo los entienda.',tags:['GA4','GTM']},
+ {title:'Etiquetado en servidor',text:'Las conversiones salen de tu servidor y no del navegador: se recuperan datos que bloquean las cookies, los bloqueadores y los cambios de dispositivo.',tags:['Server-side','sGTM']},
+ {title:'API de conversiones',text:'Meta, Google y TikTok reciben cada venta directamente, con mejor coincidencia de datos y mejor optimización de las campañas.',tags:['Meta CAPI','Google']},
+ {title:'Consentimiento',text:'Banner y Consent Mode v2 bien configurados: cumples la norma y pierdes el mínimo de datos posible.',tags:['Consent Mode','RGPD']},
+ {title:'Ventas del CRM',text:'Las ventas cerradas vuelven a cada plataforma como conversiones offline, con su valor, para pujar por clientes y no por formularios.',tags:['CRM','Offline']},
+ {title:'Panel y atribución',text:'Un panel con inversión, contactos, ventas y ROI por canal, y el contraste entre lo que declara cada plataforma y lo que has vendido.',tags:['Looker Studio','ROI']},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Todo lo que hay que medir.<br /><span>Bien medido.</span></h2><p>Seis piezas que montamos, verificamos y dejamos documentadas.</p></div><div class="paid-platform-grid">{cards.map((card,i)=><article class="paid-white-card paid-glow"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><h3>{card.title}</h3><p>{card.text}</p><div class="paid-tags">{card.tags.map(tag=><span>{tag}</span>)}</div></article>)}</div></div></section>

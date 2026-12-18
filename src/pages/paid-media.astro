@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/paid-media/Hero_1.astro';
+import PorQue from '../components/paid-media/PorQue_2.astro';
+import Plataformas from '../components/paid-media/Plataformas_3.astro';
+import Casos from '../components/paid-media/Casos_4.astro';
+import Llamado from '../components/paid-media/Llamado_5.astro';
+import Panel from '../components/paid-media/Panel_6.astro';
+import Compromisos from '../components/paid-media/Compromisos_7.astro';
+import Proceso from '../components/paid-media/Proceso_8.astro';
+import Presupuesto from '../components/paid-media/Presupuesto_9.astro';
+import Piezas from '../components/paid-media/Piezas_10.astro';
+import Preguntas from '../components/paid-media/Preguntas_11.astro';
+import '../styles/paid-media.css';
+---
+<Layout title="Agencia de paid media: Google, Meta, TikTok y ChatGPT Ads | Puzzle Marketing" description="¿Cómo repartir tu presupuesto publicitario? En Puzzle revisamos qué aportan tus campañas a las oportunidades y pedidos registrados en tu CRM o tienda."><Hero /><PorQue /><Plataformas /><Casos /><Llamado /><Panel /><Compromisos /><Proceso /><Presupuesto /><Piezas /><Preguntas /></Layout>
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('.paid-glow').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+</script>

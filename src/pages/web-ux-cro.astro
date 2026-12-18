@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/web-ux-cro/Hero_1.astro';
+import Experiencia from '../components/web-ux-cro/Experiencia_2.astro';
+import PorQue from '../components/web-ux-cro/PorQue_3.astro';
+import Servicios from '../components/web-ux-cro/Servicios_4.astro';
+import Casos from '../components/web-ux-cro/Casos_5.astro';
+import Llamado from '../components/web-ux-cro/Llamado_6.astro';
+import Compromisos from '../components/web-ux-cro/Compromisos_7.astro';
+import Proceso from '../components/web-ux-cro/Proceso_8.astro';
+import Presupuesto from '../components/web-ux-cro/Presupuesto_9.astro';
+import Piezas from '../components/web-ux-cro/Piezas_10.astro';
+import Preguntas from '../components/web-ux-cro/Preguntas_11.astro';
+import '../styles/paid-media.css';
+---
+<Layout title="Agencia de diseño web y CRO | Puzzle Marketing" description="¿En qué paso se pierden las visitas? Diseñamos webs y páginas de campaña o mejoramos la que ya tienes para facilitar una compra o una solicitud."><Hero /><Experiencia /><PorQue /><Servicios /><Casos /><Llamado /><Compromisos /><Proceso /><Presupuesto /><Piezas /><Preguntas /></Layout>
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('.paid-glow').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+</script>

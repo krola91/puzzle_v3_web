@@ -1,0 +1,11 @@
+---
+const cards = [
+ {title:'Búsqueda',text:'Quien busca en Google ya ha decidido comprar; solo le falta elegir a quién. Estructuramos las campañas por intención, controlamos las concordancias y revisamos cada semana los términos reales para pagar solo por las búsquedas que acaban en venta.',tags:['Search','RSA']},
+ {title:'Performance Max',text:'La campaña más automática de Google rinde según lo que le enseñes. La alimentamos con tus ventas reales, señales de audiencia propias y exclusiones de marca, y separamos los recursos por línea de negocio para saber en qué gasta cada euro.',tags:['PMax','Señales']},
+ {title:'Maps y local',text:'Para negocios con sedes, la decisión se toma en el mapa. Trabajamos anuncios en Google Maps, extensiones de llamada y radios por ubicación, y medimos llamadas y rutas para saber qué sede recibe clientes y a qué coste.',tags:['Maps','Llamadas']},
+ {title:'Shopping',text:'No todos los productos merecen el mismo presupuesto. Optimizamos el feed, agrupamos el catálogo por margen y rotación, y pujamos más por lo que deja beneficio. Con Shopify o WooCommerce conectado, cada pedido vuelve a Google con su valor.',tags:['Shopify','WooCommerce']},
+ {title:'YouTube y Demand Gen',text:'Buena parte de tus futuros clientes todavía no te busca. Con vídeo y Demand Gen llegamos a públicos parecidos a tus compradores y recuperamos a quien visitó tu web y no compró, midiendo su efecto en las búsquedas de marca y en las ventas.',tags:['YouTube','Vídeo']},
+ {title:'Medición',text:'Si la medición falla, todo lo demás se optimiza mal. Auditamos etiquetas, consentimiento y conversiones duplicadas, e importamos las ventas de tu CRM como conversiones offline para que Google puje por clientes y no por formularios.',tags:['GA4','Offline']},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Todo Google Ads.<br /><span>Un solo objetivo.</span></h2><p>Seis frentes gestionados por un mismo equipo de especialistas en Google Ads y medidos en ventas.</p></div><div class="paid-platform-grid">{cards.map((card,i)=><article class="paid-white-card paid-glow"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><h3>{card.title}</h3><p>{card.text}</p><div class="paid-tags">{card.tags.map(tag=><span>{tag}</span>)}</div></article>)}</div></div></section>

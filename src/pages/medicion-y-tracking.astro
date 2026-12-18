@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/medicion-y-tracking/Hero_1.astro';
+import PorQue from '../components/medicion-y-tracking/PorQue_2.astro';
+import Servicios from '../components/medicion-y-tracking/Servicios_3.astro';
+import Casos from '../components/medicion-y-tracking/Casos_4.astro';
+import Llamado from '../components/medicion-y-tracking/Llamado_5.astro';
+import Panel from '../components/medicion-y-tracking/Panel_6.astro';
+import Compromisos from '../components/medicion-y-tracking/Compromisos_7.astro';
+import Proceso from '../components/medicion-y-tracking/Proceso_8.astro';
+import Presupuesto from '../components/medicion-y-tracking/Presupuesto_9.astro';
+import Piezas from '../components/medicion-y-tracking/Piezas_10.astro';
+import Preguntas from '../components/medicion-y-tracking/Preguntas_11.astro';
+import '../styles/paid-media.css';
+---
+<Layout title="Medición y tracking de conversiones | Puzzle Marketing" description="¿Google, Meta y tu CRM dan cifras distintas? Pide una auditoría de medición con acceso de lectura. Puedes aplicar las mejoras con tu agencia actual."><Hero /><PorQue /><Servicios /><Casos /><Llamado /><Panel /><Compromisos /><Proceso /><Presupuesto /><Piezas /><Preguntas /></Layout>
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('.paid-glow').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+</script>

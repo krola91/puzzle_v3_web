@@ -1,0 +1,16 @@
+---
+import img1 from '../../assets/images/WEB,UX Y CRO/imagen_71_1.webp';
+import img2 from '../../assets/images/WEB,UX Y CRO/imagen_72_2.webp';
+import img3 from '../../assets/images/WEB,UX Y CRO/imagen_73_3.webp';
+import img4 from '../../assets/images/WEB,UX Y CRO/imagen_74_4.webp';
+import img5 from '../../assets/images/WEB,UX Y CRO/imagen_75_5.webp';
+import ButtonIcon from '../shared/ButtonIcon.astro';
+const cards = [
+ {image:img1,title:'Análisis del comportamiento',subtitle:'Primero, los datos de tu web.',text:'Microsoft Clarity, GA4 y tus campañas: mapas de calor, grabaciones y embudo para ver dónde se pierde la venta, en móvil y en ordenador. Te llevas: las fricciones ordenadas por impacto.'},
+ {image:img2,title:'Dos versiones en Figma',subtitle:'Diseñamos A y B antes de programar.',text:'Dos páginas de destino con propuesta, estructura y formulario distintos, en un prototipo que apruebas tú. Te llevas: los dos prototipos y sus textos.'},
+ {image:img3,title:'Publicación y medición',subtitle:'Las dos, en tu web y bien medidas.',text:'Las montamos en tu WordPress, Shopify o WooCommerce con analítica, consentimiento y conversiones verificadas, conectadas a tu CRM. Te llevas: las dos páginas publicadas y el seguimiento comprobado.'},
+ {image:img4,title:'Prueba A/B con tus campañas',subtitle:'El tráfico decide, no las opiniones.',text:'Repartimos el tráfico de tus campañas entre las dos versiones hasta tener datos suficientes para elegir. Te llevas: la versión ganadora, con sus cifras.'},
+ {image:img5,title:'Análisis y siguiente prueba',subtitle:'La ganadora pasa a ser la versión a batir.',text:'Volvemos a Clarity y a los datos de conversión, y lanzamos la siguiente prueba sobre el titular, la oferta o el formulario. Te llevas: informe mensual con cada prueba y su resultado.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Cómo mejoramos <span>tu<br /> conversión.</span></h2><p>Cinco fases. En cada una te llevas algo concreto.</p></div><div class="paid-process-grid">{cards.map((card,i)=><article class="paid-process-card paid-glow"><div class="process-image"><img src={card.image.src} alt="" width={card.image.width} height={card.image.height} loading="lazy" /><span>{String(i+1).padStart(2,'0')}</span></div><div class="process-body"><h3>{card.title}</h3><strong>{card.subtitle}</strong><p>{card.text}</p></div></article>)}<article class="paid-process-result paid-glow"><h3>El resultado</h3><strong>Más clientes con el mismo tráfico.</strong><p>Una web que se mide, una versión ganadora en cada prueba y una tasa de conversión que sube sin gastar más en anuncios.</p></article></div><div class="paid-process-bottom"><strong>¿Empezamos por tus números?</strong><a class="paid-cta button-motion" href="/contacto">Hablar con un especialista <ButtonIcon /></a></div></div></section>

@@ -1,0 +1,9 @@
+---
+const cards = [
+ {label:'Frente a las métricas de vanidad',title:'Medimos ventas, no «me gusta».',text:'Alcance, interacciones y seguidores no pagan nóminas. Conectamos Meta con tu CRM o tu tienda y el informe empieza por el ROI: invertido, vendido y coste por cliente.'},
+ {label:'Frente a los anuncios que se queman',title:'Creatividad nueva cada semana, con equipo propio.',text:'En Meta y TikTok el anuncio es la segmentación. Producimos vídeo e imagen con equipo audiovisual propio y probamos piezas nuevas cada semana para que el coste no suba.'},
+ {label:'Frente a los datos que se pierden',title:'API de conversiones y seguimiento en servidor.',text:'Los navegadores bloquean parte del píxel. Con la API de conversiones de Meta y el etiquetado en servidor recuperamos esas ventas para que el algoritmo aprenda de clientes reales.'},
+ {label:'Frente al mismo anuncio para todos',title:'Un mensaje por público y por momento.',text:'No se le habla igual a quien no te conoce que a quien dejó el carrito a medias. Separamos captación, recuperación y clientes, cada uno con su creatividad y su objetivo.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>¿Por qué llevar tus<br /> anuncios en redes <span>con<br /> Puzzle Marketing?</span></h2><p>Probamos distintos mensajes y revisamos qué anuncios consiguen pedidos o conversaciones comerciales útiles.</p></div><div class="paid-why-grid">{cards.map((card,i)=><article class="paid-why-card"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><span class="paid-badge">{card.label}</span><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></div></section>

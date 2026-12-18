@@ -1,0 +1,9 @@
+---
+const cards = [
+ {label:'Frente a los informes de clics',title:'Google ve tus ventas, no tus formularios.',text:'Importamos las ventas de tu CRM como conversiones para que la puja aprenda de clientes reales. Y el informe empieza por el ROI: invertido, vendido y coste por cliente.'},
+ {label:'Frente al gasto en búsquedas que no compran',title:'Leemos cada semana lo que la gente escribió.',text:'Los términos de búsqueda reales se revisan todas las semanas. Lo que gasta sin vender se excluye, y ese presupuesto pasa a las búsquedas que sí traen clientes.'},
+ {label:'Frente a la cuenta en piloto automático',title:'La automatización de Google, con alguien al mando.',text:'Performance Max y las pujas inteligentes rinden según los datos que reciben. Las alimentamos con tus ventas, tus públicos y exclusiones de marca, y vigilamos dónde gastan.'},
+ {label:'Frente a la cuenta que no es tuya',title:'Tu cuenta, tu histórico, tus datos.',text:'Trabajamos siempre en tu cuenta de Google Ads, con acceso completo para ti. Si un día te vas, te llevas campañas, histórico y aprendizaje. Y un solo cliente por sector y zona.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>¿Por qué llevar tu Google Ads<br /><span>con Puzzle Marketing?</span></h2><p>Porque una cuenta de Google Ads se mide por su ROI, no por sus clics.</p></div><div class="paid-why-grid">{cards.map((card,i)=><article class="paid-why-card"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><span class="paid-badge">{card.label}</span><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></div></section>

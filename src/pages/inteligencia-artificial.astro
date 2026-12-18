@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/inteligencia-artificial/Hero_1.astro';
+import Experiencia from '../components/inteligencia-artificial/Conversacion_2.astro';
+import PorQue from '../components/inteligencia-artificial/PorQue_3.astro';
+import Servicios from '../components/inteligencia-artificial/Servicios_4.astro';
+import Casos from '../components/inteligencia-artificial/Casos_5.astro';
+import Llamado from '../components/inteligencia-artificial/Llamado_6.astro';
+import Compromisos from '../components/inteligencia-artificial/Compromisos_7.astro';
+import Proceso from '../components/inteligencia-artificial/Proceso_8.astro';
+import Presupuesto from '../components/inteligencia-artificial/Presupuesto_9.astro';
+import Piezas from '../components/inteligencia-artificial/Piezas_10.astro';
+import Preguntas from '../components/inteligencia-artificial/Preguntas_11.astro';
+import '../styles/paid-media.css';
+---
+<Layout title="Agencia de inteligencia artificial para ventas | Puzzle Marketing" description="Pon a prueba un agente de IA en tu proceso comercial. Definimos qué puede resolver, cuándo interviene una persona y cómo medir el resultado del piloto."><Hero /><Experiencia /><PorQue /><Servicios /><Casos /><Llamado /><Compromisos /><Proceso /><Presupuesto /><Piezas /><Preguntas /></Layout>
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('.paid-glow').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+</script>

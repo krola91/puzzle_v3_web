@@ -1,11 +1,13 @@
 ---
 import ButtonIcon from '../shared/ButtonIcon.astro';
-const description = 'Dinos qué inviertes hoy y adónde quieres llegar. Te llamamos con una primera lectura de tus números.';
+interface Props { paid?: boolean; google?: boolean; social?: boolean; tracking?: boolean; web?: boolean; crm?: boolean; ia?: boolean; seo?: boolean; consulting?: boolean; }
+const { paid = false, google = false, social = false, tracking = false, web = false, crm = false, ia = false, seo = false, consulting = false } = Astro.props;
+const description = consulting ? 'Dinos qué equipo y qué agencias tienes hoy y qué objetivo persigues. Te llamamos con una primera lectura de por dónde empezar.' : seo ? 'Dinos qué vendes y dónde quieres aparecer. Te llamamos con una primera lectura de tu visibilidad en Google y en los asistentes de IA.' : ia ? 'Dinos qué tareas te frenan y qué inviertes en publicidad. Te llamamos con las aplicaciones de IA que moverían un número en tu negocio.' : crm ? 'Dinos cuántos contactos recibes y cuántos acaban en venta. Te llamamos con una primera lectura de tu seguimiento.' : web ? 'Dinos cuánto tráfico pagas y cuántos contactos te llegan. Te llamamos con una primera lectura de dónde se pierden.' : tracking ? 'Dinos qué plataformas usas y qué no te cuadra. Te llamamos con una primera lectura de tu seguimiento.' : social ? 'Dinos qué inviertes en Meta, TikTok o LinkedIn y qué vuelve. Te llamamos con una primera lectura de tus campañas y tus creatividades.' : google ? 'Cuéntanos qué anuncias y cuánto inviertes al mes en Google Ads. Así podremos valorar si necesitas gestión, una puesta en marcha o una revisión de la cuenta.' : paid ? 'Indica cuánto inviertes al mes en anuncios y qué buscas conseguir. Con esos datos podremos valorar los canales y el alcance de la gestión.' : 'Dinos qué inviertes hoy y adónde quieres llegar. Te llamamos con una primera lectura de tus números.';
 const budgets = ['1.000–2.999 €', '3.000–4.999 €', '5.000–7.999 €', '8.000–10.000 €', 'Más de 10.000 €'];
 ---
-<section class="contact-section" id="contacto" aria-labelledby="contact-title">
+<section class:list={['contact-section', { 'contact-section-seo': seo }]} id="contacto" aria-labelledby="contact-title">
   <div class="contact-inner">
-    <div class="contact-copy"><h2 id="contact-title">Cuéntanos qué<br /> resultados<br /><span>quieres<br /> conseguir.</span></h2><p aria-label={description}><span class="typing-text" aria-hidden="true">{description}</span></p></div>
+    <div class="contact-copy">{consulting ? <h2 id="contact-title">Hablemos de <span>tu<br /> estrategia.</span></h2> : seo ? <h2 id="contact-title">Hablemos de<br /><span>cómo te<br /> encuentran.</span></h2> : ia ? <h2 id="contact-title">Hablemos de <span>dónde te ayuda<br /> la IA.</span></h2> : crm ? <h2 id="contact-title">Hablemos de <span>tus<br /> contactos y tus<br /> cierres.</span></h2> : web ? <h2 id="contact-title">Hablemos de <span>tu<br /> web y de lo que<br /> convierte.</span></h2> : tracking ? <h2 id="contact-title">Hablemos de <span>tu<br /> medición.</span></h2> : social ? <h2 id="contact-title">Hablemos de <span>tus<br /> campañas en<br /> redes sociales.</span></h2> : google ? <h2 id="contact-title">Hablemos de <span>tu<br /> cuenta de<br /> Google Ads.</span></h2> : paid ? <h2 id="contact-title">Pide<br /> presupuesto<br /> para <span>tus<br /> campañas.</span></h2> : <h2 id="contact-title">Cuéntanos qué<br /> resultados<br /><span>quieres<br /> conseguir.</span></h2>}<p aria-label={description}><span class="typing-text" aria-hidden="true">{description}</span></p></div>
     <form class="contact-form">
       <div class="form-grid">
         <div class="field"><label for="contact-name">Nombre</label><input id="contact-name" name="nombre" placeholder="Tu nombre" autocomplete="name" required /></div>
@@ -25,6 +27,7 @@ const budgets = ['1.000–2.999 €', '3.000–4.999 €', '5.000–7.999 €', 
   .contact-inner{max-width:1600px;margin:auto;border-radius:30px;background:#ff6a00;padding:clamp(35px,4vw,65px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:start}
   .contact-copy h2{font-size:clamp(48px,5.5vw,78px);line-height:1.02;font-weight:800;letter-spacing:-.065em;margin:0 0 24px}.contact-copy h2 span{color:#fff}
   .contact-copy p{max-width:480px;font-size:16px;line-height:1.55;min-height:3.1em;margin:0}
+  @media(min-width:851px){.contact-section-seo .contact-copy p{max-width:450px}}
   .contact-form{background:#fff;border-radius:24px;padding:clamp(24px,2.7vw,35px);box-shadow:0 20px 45px #b4470033}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
   .field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label,.budget legend{font-size:12px;font-weight:700;transform-origin:left center;transition:transform .25s;color:#0b0b0c}.field:hover label,.field:focus-within label{transform:scale(1.08)}

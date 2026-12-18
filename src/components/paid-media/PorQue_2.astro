@@ -1,0 +1,9 @@
+---
+const cards = [
+ {label:'Frente a los informes de clics',title:'Medimos el retorno, no la actividad.',text:'Muchos informes hablan de impresiones, clics y formularios. Los nuestros empiezan por el ROI: cuánto has invertido, cuánto has vendido y cuánto te cuesta cada cliente, canal por canal.'},
+ {label:'Frente al presupuesto por inercia',title:'Tu reparto sale de un estudio, no de la costumbre.',text:'Antes de mover un euro analizamos tu negocio, tu comprador y tu competencia. De ahí sale cuánto va a cada plataforma y qué papel cumple, y se revisa cada mes según lo que vende.'},
+ {label:'Frente a los datos que nadie comprueba',title:'Contrastamos cada plataforma con tus ventas reales.',text:'Google y Meta se atribuyen a menudo la misma venta. Cruzamos sus datos con tu CRM, tu tienda o tu sistema de venta para saber qué canal vende de verdad y cuál solo lo parece.'},
+ {label:'Frente al riesgo que solo asumes tú',title:'Nos jugamos algo contigo.',text:'Objetivo por escrito antes de empezar, un solo cliente por sector y zona, y las cuentas siempre a tu nombre. Si el trabajo no rinde, lo ves en el panel y te llevas todo tu histórico.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>¿Por qué Puzzle Marketing<br /><span>y no otra agencia?</span></h2><p>Porque medimos lo único que le importa a tu dirección: el ROI. Cuánto vuelve por cada euro invertido.</p></div><div class="paid-why-grid">{cards.map((card,i)=><article class="paid-why-card"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><span class="paid-badge">{card.label}</span><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></div></section>

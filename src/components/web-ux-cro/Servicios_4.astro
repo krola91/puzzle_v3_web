@@ -1,0 +1,11 @@
+---
+const cards = [
+ {title:'Páginas de destino',text:'Mandar todo el tráfico a la página de inicio es la forma más cara de perder clientes. Creamos una página por oferta y por público, con el mismo mensaje que el anuncio, un único objetivo y un formulario corto conectado a tu CRM.',tags:['Figma','UX writing']},
+ {title:'CRO y pruebas A/B',text:'Una mejora pequeña en la conversión multiplica el retorno de toda tu inversión. Priorizamos hipótesis por impacto, enfrentamos versiones de titular, oferta y formulario, y dejamos publicada la que demuestra más contactos con datos suficientes.',tags:['Pruebas A/B','Formularios']},
+ {title:'Mapas de calor',text:'Antes de cambiar nada, miramos cómo se comporta tu visita. Mapas de calor y grabaciones de sesión enseñan dónde hace clic, hasta dónde lee, en qué campo abandona el formulario y qué diferencia hay entre móvil y escritorio.',tags:['Clarity','GA4']},
+ {title:'Diseño web a medida',text:'Tu web es el primer comercial que ve un cliente. La diseñamos en Figma, la apruebas antes de programar y la desarrollamos sin plantillas: rápida, adaptada a móvil, preparada para SEO y pensada para que el visitante dé el siguiente paso.',tags:['WordPress','Core Web Vitals']},
+ {title:'Tiendas en línea',text:'En una tienda, cada paso de más cuesta ventas. Optimizamos ficha de producto, carrito y pago, medimos el embudo completo y conectamos el catálogo con tus campañas para invertir en los productos que dejan margen.',tags:['Shopify','WooCommerce']},
+ {title:'Medición',text:'Un formulario sin origen es un contacto que no sabes repetir. Configuramos GA4, Tag Manager y consentimiento, y cada solicitud llega a tu CRM con la campaña, el anuncio y la página que la trajo.',tags:['Tag Manager','CRM']},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Web y CRO. <span>Un método.</span></h2><p>Del primer clic al formulario enviado.</p></div><div class="paid-platform-grid">{cards.map((card,i)=><article class="paid-white-card paid-glow"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><h3>{card.title}</h3><p>{card.text}</p><div class="paid-tags">{card.tags.map(tag=><span>{tag}</span>)}</div></article>)}</div></div></section>

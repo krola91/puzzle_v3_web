@@ -1,0 +1,16 @@
+---
+import img1 from '../../assets/images/GOOGLE ADS/imagen_11_1.webp';
+import img2 from '../../assets/images/GOOGLE ADS/imagen_12_2.webp';
+import img3 from '../../assets/images/GOOGLE ADS/imagen_13_3.webp';
+import img4 from '../../assets/images/GOOGLE ADS/imagen_14_4.webp';
+import img5 from '../../assets/images/GOOGLE ADS/imagen_15_5.webp';
+import ButtonIcon from '../shared/ButtonIcon.astro';
+const cards = [
+ {image:img1,title:'Tu negocio y tu margen',subtitle:'Cuánto puedes pagar por un cliente.',text:'Antes de tocar la cuenta calculamos tu coste máximo por cliente según márgenes y ticket medio. Es la cifra que manda en todas las pujas. Te llevas: tu coste objetivo por cliente.'},
+ {image:img2,title:'Auditoría de la cuenta',subtitle:'Qué búsquedas se llevan tu presupuesto.',text:'Términos de búsqueda, concordancias, estructura, extensiones, nivel de calidad y conversiones duplicadas de lo que hay hoy. Te llevas: un informe con el gasto que no vuelve y lo que falta medir.'},
+ {image:img3,title:'Medición y conversiones',subtitle:'Que Google vea ventas, no formularios.',text:'GA4, Tag Manager, consentimiento y conversiones mejoradas. Conectamos tu CRM para importar las ventas reales como conversiones. Te llevas: el seguimiento verificado antes de invertir.'},
+ {image:img4,title:'Estructura y lanzamiento',subtitle:'Pocas campañas, bien alimentadas.',text:'Búsqueda por intención, Performance Max con tus señales y una página de destino por campaña, con simulación de resultados por tipo de campaña. Te llevas: el plan de campañas y la simulación.'},
+ {image:img5,title:'Optimización y escalado',subtitle:'Cada semana se corta lo que no vende.',text:'Negativas, pujas, anuncios y páginas a prueba cada semana. Reunión mensual con dirección para decidir dónde sube el presupuesto. Te llevas: informe semanal y panel con coste por cliente y ROI.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Cómo gestionamos <span>tu<br /> cuenta de Google Ads.</span></h2><p>Cinco fases. En cada una te llevas algo concreto.</p></div><div class="paid-process-grid">{cards.map((card,i)=><article class="paid-process-card paid-glow"><div class="process-image"><img src={card.image.src} alt="" width={card.image.width} height={card.image.height} loading="lazy" /><span>{String(i+1).padStart(2,'0')}</span></div><div class="process-body"><h3>{card.title}</h3><strong>{card.subtitle}</strong><p>{card.text}</p></div></article>)}<article class="paid-process-result paid-glow"><h3>El resultado</h3><strong>Una cuenta que puja por clientes, no por clics.</strong><p>Google aprende de tus ventas reales, el gasto inútil se corta cada semana y tú ves el ROI de cada campaña.</p></article></div><div class="paid-process-bottom"><strong>¿Empezamos por tus números?</strong><a class="paid-cta button-motion" href="/contacto">Hablar con un especialista <ButtonIcon /></a></div></div></section>

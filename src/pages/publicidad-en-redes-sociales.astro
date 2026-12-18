@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/publicidad-en-redes/Hero_1.astro';
+import PorQue from '../components/publicidad-en-redes/PorQue_2.astro';
+import Plataformas from '../components/publicidad-en-redes/Plataformas_3.astro';
+import Casos from '../components/publicidad-en-redes/Casos_4.astro';
+import Llamado from '../components/publicidad-en-redes/Llamado_5.astro';
+import Panel from '../components/publicidad-en-redes/Panel_6.astro';
+import Compromisos from '../components/publicidad-en-redes/Compromisos_7.astro';
+import Proceso from '../components/publicidad-en-redes/Proceso_8.astro';
+import Presupuesto from '../components/publicidad-en-redes/Presupuesto_9.astro';
+import Piezas from '../components/publicidad-en-redes/Piezas_10.astro';
+import Preguntas from '../components/publicidad-en-redes/Preguntas_11.astro';
+import '../styles/paid-media.css';
+---
+<Layout title="Agencia de Meta Ads y social ads | Puzzle Marketing" description="Probamos anuncios en Facebook, Instagram, TikTok o LinkedIn según tu público y comparamos qué creatividades generan consultas válidas o pedidos."><Hero /><PorQue /><Plataformas /><Casos /><Llamado /><Panel /><Compromisos /><Proceso /><Presupuesto /><Piezas /><Preguntas /></Layout>
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('.paid-glow').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+</script>

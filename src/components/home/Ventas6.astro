@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from '../shared/ArrowIcon.astro';
 import google from '../../assets/images/INICIO/imagen_24_1.webp';
 import social from '../../assets/images/INICIO/imagen_25_2.webp';
 import web from '../../assets/images/INICIO/imagen_26_3.webp';
@@ -7,20 +8,20 @@ import ai from '../../assets/images/INICIO/imagen_28_5.webp';
 import consulting from '../../assets/images/INICIO/imagen_29_6.webp';
 const services = [
   { title: 'Google Ads', image: google, text: 'Quien busca en Google ya ha decidido comprar; solo le falta elegir a quién. Gestionamos Búsqueda, Performance Max, Shopping y YouTube en tu cuenta y devolvemos a Google tus ventas reales para que puje por clientes.', tags: ['Búsqueda', 'PMax', 'YouTube'], link: 'Ver Google Ads', href: '/google-ads' },
-  { title: 'Publicidad en redes sociales', image: social, text: 'La demanda se crea con piezas que merecen verse. Producimos la creatividad con equipo audiovisual propio, la probamos cada semana en Meta, TikTok, LinkedIn y YouTube y medimos cuál acaba en venta.', tags: ['Meta', 'TikTok', 'LinkedIn'], link: 'Ver redes sociales', href: '/publicidad-en-redes' },
+  { title: 'Publicidad en redes sociales', image: social, text: 'La demanda se crea con piezas que merecen verse. Producimos la creatividad con equipo audiovisual propio, la probamos cada semana en Meta, TikTok, LinkedIn y YouTube y medimos cuál acaba en venta.', tags: ['Meta', 'TikTok', 'LinkedIn'], link: 'Ver redes sociales', href: '/publicidad-en-redes-sociales' },
   { title: 'Web, UX y CRO', image: web, text: 'El tráfico ya lo pagas; falta que convierta. Páginas de destino por campaña, mapas de calor, grabaciones y pruebas A/B para sacar más clientes del mismo presupuesto, con cada formulario conectado a tu CRM.', tags: ['Diseño web', 'CRO', 'Analítica'], link: 'Ver web, UX y CRO', href: '/web-ux-cro' },
   { title: 'CRM y automatización', image: crm, text: 'Un contacto sin respuesta es dinero perdido. Conectamos HubSpot, HighLevel o Kommo con tus campañas: respuesta en minutos, seguimiento automático hasta el cierre y cada venta con la campaña que la trajo.', tags: ['CRM', 'Avisos', 'Seguimiento'], link: 'Ver CRM y automatización', href: '/crm-y-automatizacion' },
   { title: 'Inteligencia artificial', image: ai, text: 'IA donde mueve un número: simulación de resultados antes de invertir, pujas alimentadas con tus ventas, agente que atiende y agenda a cualquier hora, y anuncios en ChatGPT. Siempre con una persona al mando.', tags: ['ChatGPT Ads', 'Agente IA'], link: 'Ver inteligencia artificial', href: '/inteligencia-artificial' },
-  { title: 'Consultoría estratégica', image: consulting, text: 'Para empresas con equipo propio o varias agencias. Diagnóstico con tus datos, estrategia y una hoja de ruta a 90 días y 12 meses con responsable, presupuesto y KPI, revisada cada mes con dirección.', tags: ['Diagnóstico', 'Hoja de ruta', 'KPI'], link: 'Ver consultoría estratégica', href: '/consultoria' },
+  { title: 'Consultoría estratégica', image: consulting, text: 'Para empresas con equipo propio o varias agencias. Diagnóstico con tus datos, estrategia y una hoja de ruta a 90 días y 12 meses con responsable, presupuesto y KPI, revisada cada mes con dirección.', tags: ['Diagnóstico', 'Hoja de ruta', 'KPI'], link: 'Ver consultoría estratégica', href: '/consultoria-estrategica' },
 ];
 ---
 <section class="sales" aria-labelledby="sales-title">
   <div class="sales-inner">
     <div class="sales-heading"><h2 id="sales-title">Seis piezas.<br /><span>Un objetivo: ventas.</span></h2><p>Cada una se contrata sola. Todas se miden igual.</p></div>
     <div class="sales-grid">
-      {services.map((service, i) => <article class="service-card"><div class="service-image"><img src={service.image.src} alt="" width={service.image.width} height={service.image.height} loading="lazy" /><span class="service-number">{String(i + 1).padStart(2,'0')}</span><a class="service-arrow" href={service.href} aria-label={`Conocer ${service.title}`}>↗</a></div><div class="service-body"><h3>{service.title}</h3><p>{service.text}</p><div class="service-tags">{service.tags.map((tag) => <span>{tag}</span>)}</div><a class="service-link" href={service.href}>{service.link} <span aria-hidden="true">›</span></a></div></article>)}
+      {services.map((service, i) => <article class="service-card"><div class="service-image"><img src={service.image.src} alt="" width={service.image.width} height={service.image.height} loading="lazy" /><span class="service-number">{String(i + 1).padStart(2,'0')}</span><a class="service-arrow" href={service.href} aria-label={`Conocer ${service.title}`}><ArrowIcon /></a></div><div class="service-body"><h3>{service.title}</h3><p>{service.text}</p><div class="service-tags">{service.tags.map((tag) => <span>{tag}</span>)}</div><a class="service-link" href={service.href}>{service.link} <ArrowIcon direction="right" /></a></div></article>)}
     </div>
-    <div class="sales-footer"><p>¿Y el tráfico que no se paga? SEO, GEO y contenidos para que te encuentren Google y los asistentes de IA.</p><a href="/seo-geo-contenidos">SEO, GEO y contenidos <span aria-hidden="true">›</span></a></div>
+    <div class="sales-footer"><p>¿Y el tráfico que no se paga? SEO, GEO y contenidos para que te encuentren Google y los asistentes de IA.</p><a href="/seo-geo-contenidos">SEO, GEO y contenidos <ArrowIcon direction="right" /></a></div>
   </div>
 </section>
 <style>

@@ -1,0 +1,11 @@
+---
+import ArrowIcon from '../shared/ArrowIcon.astro';
+const cards = [
+ {title:'Paid media',text:'Toda tu inversión publicitaria como un solo presupuesto: Google, Meta, TikTok, LinkedIn y ChatGPT Ads, repartido según lo que vende cada canal.',tags:['Google','Meta'],href:'/paid-media',link:'Ver paid media'},
+ {title:'Google Ads',text:'Quien busca en Google ya ha decidido comprar. Búsqueda, Performance Max, Shopping y YouTube en tu cuenta, con tus ventas reales devueltas a Google.',tags:['Búsqueda','PMax'],href:'/google-ads',link:'Ver Google Ads'},
+ {title:'Web, UX y CRO',text:'El clic ya lo pagas; falta que convierta. Una página de destino por campaña, mapas de calor y pruebas A/B para sacar más clientes del mismo presupuesto.',tags:['Páginas de destino','CRO'],href:'/web-ux-cro',link:'Ver web, UX y CRO'},
+ {title:'CRM y automatización',text:'Un contacto sin respuesta es inversión perdida. Conectamos HubSpot, HighLevel o Kommo con tus campañas: respuesta en minutos y cada venta con la campaña que la trajo.',tags:['CRM','Seguimiento'],href:'/crm-y-automatizacion',link:'Ver CRM y automatización'},
+ {title:'SEO, GEO y contenidos',text:'El tráfico que no se paga. Lo que ya convierte en tus campañas nos dice qué contenidos crear para que te encuentren Google y los asistentes de IA.',tags:['SEO','GEO'],href:'/seo-geo-contenidos',link:'Ver SEO y GEO'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>La medición rinde más <span>con<br /> estas piezas.</span></h2><p>Medir bien es el principio. Estas piezas convierten el dato en ventas.</p></div><div class="paid-related-grid">{cards.map((card,i)=><article class="paid-related-card"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><a class="paid-arrow" href={card.href} aria-label={`Conocer ${card.title}`}><ArrowIcon /></a><h3>{card.title}</h3><p>{card.text}</p><div class="paid-tags">{card.tags.map(tag=><span>{tag}</span>)}</div><a class="paid-link" href={card.href}>{card.link} <ArrowIcon direction="right" /></a></article>)}</div></div></section>

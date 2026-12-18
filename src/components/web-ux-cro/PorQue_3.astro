@@ -1,0 +1,9 @@
+---
+const cards = [
+ {label:'Frente a la web bonita que no vende',title:'Diseñamos para convertir, no para ganar premios.',text:'Cada página tiene un objetivo y una sola acción. Jerarquía, prueba y formulario se deciden con datos de comportamiento, y el diseño se pone al servicio de la venta.'},
+ {label:'Frente a mandar todo el tráfico al inicio',title:'Una página de destino por campaña.',text:'Quien busca un servicio concreto llega a una página que habla solo de eso. El mismo mensaje en el anuncio y en la página: más contactos con la misma inversión.'},
+ {label:'Frente a las opiniones',title:'Mapas de calor, grabaciones y pruebas A/B.',text:'Observamos clics y abandonos para formular hipótesis. Si hay volumen suficiente, comparamos versiones. Cuando los datos no permiten elegir, dejamos esa conclusión por escrito.'},
+ {label:'Frente a la web que no mide',title:'Cada formulario, conectado a tu CRM.',text:'Verificamos la analítica y la recepción de formularios o pedidos. Conservamos el origen disponible de cada consulta para que ventas pueda hacer seguimiento.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>¿Por qué diseñar tu web<br /><span>con Puzzle Marketing?</span></h2><p>Porque una web no se mide por lo bonita que es, sino por lo que convierte.</p></div><div class="paid-why-grid">{cards.map((card,i)=><article class="paid-why-card"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><span class="paid-badge">{card.label}</span><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></div></section>

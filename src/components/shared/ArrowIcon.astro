@@ -1,0 +1,6 @@
+---
+import arrow from '../../assets/images/shared/right-arrow.webp';
+interface Props { direction?: 'right' | 'up-right' | 'left'; }
+const { direction = 'up-right' } = Astro.props;
+---
+<img class:list={['site-arrow-icon', `site-arrow-icon--${direction}`]} src={arrow.src} alt="" aria-hidden="true" />

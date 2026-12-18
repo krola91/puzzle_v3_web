@@ -1,20 +1,36 @@
 ---
 import logo from '../../assets/images/shared/LOGO_PUZZLE.webp';
 import ButtonIcon from './ButtonIcon.astro';
+import serviceArrow from '../../assets/images/shared/service-arrow.png';
 const links = [
   { label: 'Servicios', href: '/servicios' },
   { label: 'Paid media', href: '/paid-media' },
-  { label: 'Consultoría', href: '/consultoria' },
+  { label: 'Consultoría', href: '/consultoria-estrategica' },
   { label: 'La agencia', href: '/la-agencia' },
   { label: 'Casos de éxito', href: '/casos-de-exito' },
   { label: 'Contacto', href: '/contacto' },
+];
+const services = [
+  { label: 'Google Ads', description: 'Captamos demanda y medimos cada campaña.', href: '/google-ads', icon: '01' },
+  { label: 'Publicidad en redes sociales', description: 'Anuncios y creatividad para llegar a tu público.', href: '/publicidad-en-redes-sociales', icon: '02' },
+  { label: 'Web, UX y CRO', description: 'Páginas que convierten visitas en clientes.', href: '/web-ux-cro', icon: '03' },
+  { label: 'CRM y automatización', description: 'Seguimiento comercial conectado a tus campañas.', href: '/crm-y-automatizacion', icon: '04' },
+  { label: 'Inteligencia artificial', description: 'Automatización y herramientas para vender mejor.', href: '/inteligencia-artificial', icon: '05' },
+  { label: 'SEO, GEO y contenidos', description: 'Visibilidad en buscadores y asistentes de IA.', href: '/seo-geo-contenidos', icon: '06' },
 ];
 ---
 <header class="site-header">
   <nav class="navigation" aria-label="Navegación principal">
     <a class="nav-logo" href="/" aria-label="Puzzle Marketing, inicio"><img src={logo.src} alt="Puzzle Marketing" width={logo.width} height={logo.height} /></a>
-    <div class="desktop-menu"><ul>{links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul></div>
+    <div class="desktop-menu"><ul><li class="services-trigger"><button type="button" class="services-button" aria-expanded="false" aria-controls="services-mega">Servicios <img src={serviceArrow.src} alt="" width="11" height="11" /></button></li>{links.slice(1).map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul></div>
     <div class="nav-action"><a class="nav-cta button-motion" href="/contacto">Solicitar presupuesto <ButtonIcon /></a></div>
+    <div class="mega-wrap" id="services-mega" hidden>
+      <div class="mega-menu">
+        <div class="mega-main"><p class="mega-eyebrow">SOLUCIONES PARA TU NEGOCIO</p><div class="mega-grid">{services.map((service) => <a class="mega-service" href={service.href}><span class="mega-icon" aria-hidden="true">{service.icon}</span><span><strong>{service.label}</strong><small>{service.description}</small></span></a>)}</div></div>
+        <div class="mega-feature"><p class="mega-eyebrow">CADA PIEZA CUENTA</p><h2>Tu marketing,<br /><span>conectado a ventas.</span></h2><p>Campañas, web y seguimiento comercial trabajando en un mismo sistema.</p><a class="mega-cta button-motion" href="/contacto">Hablemos de tu proyecto <ButtonIcon /></a></div>
+        <div class="mega-bottom"><span>¿No sabes por dónde empezar? Te ayudamos a encontrar la siguiente pieza.</span><a href="/contacto">Hablar con un especialista <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
     <details class="mobile-menu">
       <summary aria-label="Abrir o cerrar menú"><span></span><span></span></summary>
       <div class="mobile-panel">
@@ -33,6 +49,20 @@ const links = [
   .desktop-menu ul{display:flex;align-items:center;justify-content:center;gap:clamp(15px,1.65vw,28px);list-style:none;margin:0;padding:18px 25px;background:var(--color-white);border-radius:50px;white-space:nowrap}
   .desktop-menu a{font-family:'Instrument Sans',sans-serif;font-size:clamp(12px,.9vw,14px);font-weight:600;text-decoration:none;color:var(--color-ink)}
   .desktop-menu a:hover,.desktop-menu a:focus-visible{color:var(--color-orange-dark)}
+  .services-button{display:inline-flex;align-items:center;gap:5px;border:0;padding:0;background:transparent;font:600 clamp(12px,.9vw,14px) 'Instrument Sans',sans-serif;color:var(--color-ink);cursor:pointer}
+  .services-button:hover,.services-button:focus-visible,.services-button[aria-expanded='true']{color:var(--color-orange-dark)}
+  .services-button img{display:block;width:15px;height:15px;object-fit:contain;flex:none;filter:invert(42%) sepia(96%) saturate(2900%) hue-rotate(5deg) brightness(98%);transition:transform .2s}.services-button[aria-expanded='true'] img{transform:rotate(180deg)}
+  .mega-wrap{position:absolute;top:calc(50% + 24px);left:50%;transform:translateX(-50%);width:min(1080px,calc(100% - 64px));padding-top:18px}
+  .mega-wrap[hidden]{display:none}
+  .mega-menu{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);background:#fff;color:#0b0b0c;border:1px solid #eeeae5;border-radius:24px;box-shadow:0 20px 55px #0003;overflow:hidden}
+  .mega-main{padding:28px 30px}.mega-eyebrow{color:#e85d00;font-size:10px;font-weight:800;letter-spacing:.12em;margin:0 0 16px}
+  .mega-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 15px}
+  .mega-service{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:12px;border-radius:14px;text-decoration:none;color:#0b0b0c;transition:background .2s}
+  .mega-service:hover,.mega-service:focus-visible{background:#f5f3ef}.mega-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:#fff1e6;color:#e85d00;font-size:12px;font-weight:800}
+  .mega-service strong,.mega-service small{display:block}.mega-service strong{font-size:14px;line-height:1.25}.mega-service small{font-size:12px;line-height:1.4;color:#727272;margin-top:5px;white-space:normal}
+  .mega-feature{margin:12px;border-radius:17px;padding:24px;background:#f5f3ef}.mega-feature h2{font-size:clamp(22px,2vw,30px);line-height:1.12;letter-spacing:-.045em;margin:0 0 15px;font-weight:800}.mega-feature h2 span{color:#ed6500}.mega-feature>p:not(.mega-eyebrow){color:#717171;font-size:13px;line-height:1.5;margin:0 0 22px}.mega-feature>a,.mega-bottom a{color:#df5d00;text-decoration:none;font-size:12px;font-weight:800}.mega-feature>a:hover,.mega-bottom a:hover{text-decoration:underline}
+  .mega-feature>a.mega-cta{display:inline-flex;align-items:center;gap:15px;border-radius:50px;background:#0b0b0c;color:#fff;padding:6px 6px 6px 21px;text-decoration:none;font:700 13px Manrope,sans-serif}.mega-feature>a.mega-cta:hover,.mega-feature>a.mega-cta:focus-visible{background:#ff6a00;color:#0b0b0c;text-decoration:none}.mega-cta :global(.button-icon){width:36px;height:36px;border-radius:50%;background:#ff6a00}.mega-cta:hover :global(.button-icon),.mega-cta:focus-visible :global(.button-icon){background:#0b0b0c}.mega-cta :global(.button-icon__arrow:first-child){filter:brightness(0)}
+  .mega-bottom{grid-column:1/-1;border-top:1px solid #eeeae5;padding:17px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#777;font-size:12px}.mega-bottom a{white-space:nowrap}
   .nav-action{display:flex;justify-content:flex-end}
   .nav-cta{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;border-radius:50px;background:var(--color-orange);color:var(--color-white);padding:6px 6px 6px 20px;font:700 13px Manrope,sans-serif;text-decoration:none;transition:background .2s}
   .nav-cta:hover,.nav-cta:focus-visible{background:var(--color-white);color:var(--color-ink)}
@@ -43,6 +73,7 @@ const links = [
     .navigation{display:flex;justify-content:space-between;min-height:86px}
     .nav-logo{width:135px}
     .desktop-menu,.nav-action{display:none}
+    .mega-wrap{display:none}
     .mobile-menu{display:block}
     .mobile-menu summary{display:flex;flex-direction:column;justify-content:center;gap:6px;cursor:pointer;list-style:none;width:46px;height:46px;border-radius:50%;background:var(--color-white);padding:13px}
     .mobile-menu summary::-webkit-details-marker{display:none}
@@ -54,3 +85,17 @@ const links = [
     .mobile-panel .nav-cta{justify-content:space-between;width:100%}
   }
 </style>
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const button = header?.querySelector<HTMLButtonElement>('.services-button');
+  const menu = header?.querySelector<HTMLElement>('.mega-wrap');
+  if (header && button && menu) {
+    const setOpen = (open: boolean) => { menu.hidden = !open; button.setAttribute('aria-expanded', String(open)); };
+    button.addEventListener('click', () => setOpen(true));
+    button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') setOpen(true); });
+    header.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') setOpen(false); });
+    header.addEventListener('focusout', event => { if (!header.contains(event.relatedTarget as Node | null)) setOpen(false); });
+    document.addEventListener('pointerdown', event => { if (!header.contains(event.target as Node)) setOpen(false); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) { setOpen(false); button.focus(); } });
+  }
+</script>

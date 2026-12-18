@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/consultoria-estrategica/Hero_1.astro';
+import Experiencia from '../components/consultoria-estrategica/HojaDeRuta_2.astro';
+import PorQue from '../components/consultoria-estrategica/Direccion_3.astro';
+import Romi from '../components/consultoria-estrategica/Romi_4.astro';
+import Servicios from '../components/consultoria-estrategica/Entregables_5.astro';
+import Casos from '../components/consultoria-estrategica/Casos_6.astro';
+import Llamado from '../components/consultoria-estrategica/Llamado_7.astro';
+import Proceso from '../components/consultoria-estrategica/Proceso_8.astro';
+import Presupuesto from '../components/consultoria-estrategica/Presupuesto_9.astro';
+import Piezas from '../components/consultoria-estrategica/Piezas_10.astro';
+import Preguntas from '../components/consultoria-estrategica/Preguntas_11.astro';
+import '../styles/paid-media.css';
+---
+<Layout title="Consultor de marketing digital | Romi Tomás, Puzzle Marketing" description="Ordena las prioridades de marketing con Romi Tomás. Una consultoría para empresas con equipo o proveedores que necesitan un plan con responsables e indicadores."><Hero /><Experiencia /><PorQue /><Romi /><Servicios /><Casos /><Llamado /><Proceso /><Presupuesto /><Piezas /><Preguntas /></Layout>
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('.paid-glow').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+</script>

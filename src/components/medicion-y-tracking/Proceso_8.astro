@@ -1,0 +1,16 @@
+---
+import img1 from '../../assets/images/MEDICION Y TRACKING/imagen_50_1.webp';
+import img2 from '../../assets/images/MEDICION Y TRACKING/imagen_51_2.webp';
+import img3 from '../../assets/images/MEDICION Y TRACKING/imagen_52_3.webp';
+import img4 from '../../assets/images/MEDICION Y TRACKING/imagen_53_4.webp';
+import img5 from '../../assets/images/MEDICION Y TRACKING/imagen_54_5.webp';
+import ButtonIcon from '../shared/ButtonIcon.astro';
+const cards = [
+ {image:img1,title:'Mapa de conversiones',subtitle:'Qué hay que medir y cuánto vale.',text:'Definimos contigo las acciones que importan (venta, cita, llamada, formulario) y el valor de cada una para tu negocio. Te llevas: el plan de medición por escrito.'},
+ {image:img2,title:'Auditoría del etiquetado',subtitle:'Qué se mide hoy y qué se mide mal.',text:'Revisamos GA4, Tag Manager, píxeles, consentimiento y conversiones duplicadas o ausentes en cada plataforma. Te llevas: un informe de errores ordenados por impacto.'},
+ {image:img3,title:'Implantación',subtitle:'Servidor, API de conversiones y consentimiento.',text:'Configuramos Tag Manager, etiquetado en servidor, conversiones mejoradas, API de conversiones de Meta y Consent Mode v2. Te llevas: el etiquetado nuevo, documentado.'},
+ {image:img4,title:'Conexión con ventas',subtitle:'Del clic a la venta cerrada.',text:'Unimos tu CRM o tu tienda con las plataformas para importar las ventas reales y su valor como conversiones. Te llevas: ventas por campaña, no solo contactos.'},
+ {image:img5,title:'Verificación y panel',subtitle:'Comprobado con ventas reales.',text:'Hacemos envíos y compras de prueba, comparamos con tus ventas reales durante unas semanas y montamos el panel. Te llevas: el panel y un informe de fiabilidad del dato.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Cómo dejamos <span>tu<br /> medición verificada.</span></h2><p>Cinco fases. En cada una te llevas algo concreto.</p></div><div class="paid-process-grid">{cards.map((card,i)=><article class="paid-process-card paid-glow"><div class="process-image"><img src={card.image.src} alt="" width={card.image.width} height={card.image.height} loading="lazy" /><span>{String(i+1).padStart(2,'0')}</span></div><div class="process-body"><h3>{card.title}</h3><strong>{card.subtitle}</strong><p>{card.text}</p></div></article>)}<article class="paid-process-result paid-glow"><h3>El resultado</h3><strong>Sabes de dónde viene cada venta.</strong><p>Datos que cuadran con tus ventas reales, plataformas que aprenden de clientes y un panel que tu dirección puede auditar.</p></article></div><div class="paid-process-bottom"><strong>¿Empezamos por tus números?</strong><a class="paid-cta button-motion" href="/contacto">Hablar con un especialista <ButtonIcon /></a></div></div></section>

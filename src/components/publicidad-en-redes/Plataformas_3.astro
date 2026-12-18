@@ -1,0 +1,11 @@
+---
+const cards = [
+ {title:'Meta Ads',text:'Facebook e Instagram son el gran escaparate para crear demanda. Trabajamos Reels, catálogo y formularios con la API de conversiones conectada, para que el algoritmo aprenda de tus ventas reales y no de quien solo hace clic.',tags:['Facebook','Advantage+']},
+ {title:'TikTok Ads',text:'En TikTok la creatividad decide a quién llega el anuncio. Producimos vídeo nativo, con ganchos distintos por público, y medimos qué pieza genera visitas, contactos y compras para relevar a tiempo las que se agotan.',tags:['Spark Ads','UGC']},
+ {title:'LinkedIn Ads',text:'Para vender a empresas hay que llegar a quien decide. Segmentamos por cargo, sector y tamaño de compañía, trabajamos listas de cuentas objetivo y medimos cada campaña hasta la reunión comercial y la oportunidad en tu CRM.',tags:['Cargos','Cuentas B2B']},
+ {title:'YouTube Ads',text:'Seis segundos bastan para que te recuerden. Usamos formatos cortos para construir marca y secuencias de vídeo para recuperar a quien visitó tu web, y medimos su efecto en las búsquedas de tu marca y en las ventas.',tags:['Vídeo corto','In-stream']},
+ {title:'Spotify y audio',text:'El audio llega donde la pantalla no: en el coche, en el gimnasio o trabajando. Lo usamos en lanzamientos, eventos y campañas locales, combinado con vídeo y redes, para sumar alcance con un coste controlado.',tags:['Audio','Cobertura']},
+ {title:'Producción creativa',text:'Un anuncio flojo no lo arregla ninguna segmentación. Dirección creativa, rodaje y edición los hace nuestro equipo: varias piezas por campaña, adaptadas a cada formato, y relevo semanal de las que dejan de rendir.',tags:['Guion','Edición']},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Cinco plataformas.<br /><span>Un solo panel.</span></h2><p>Estrategia, producción y medición en un mismo equipo.</p></div><div class="paid-platform-grid">{cards.map((card,i)=><article class="paid-white-card paid-glow"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><h3>{card.title}</h3><p>{card.text}</p><div class="paid-tags">{card.tags.map(tag=><span>{tag}</span>)}</div></article>)}</div></div></section>

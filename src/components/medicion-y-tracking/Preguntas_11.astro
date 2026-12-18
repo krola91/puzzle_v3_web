@@ -1,0 +1,16 @@
+---
+import FAQ from '../home/Faq12.astro';
+const items = [
+ {q:'¿Puedo pedir una auditoría y seguir con mi agencia?',a:'Sí. Podemos auditar el tracking de conversiones con acceso de lectura mientras tu agencia sigue gestionando las campañas. Recibes las incidencias priorizadas, cómo comprobar su corrección y qué necesitaría acceso adicional. Tú eliges quién ejecuta los cambios.'},
+ {q:'¿Qué es el etiquetado en servidor (server-side)?',a:'Permite procesar eventos en un servidor que controlas antes de enviarlos a las herramientas de medición. Revisamos qué eventos merece la pena tratar así y cómo comprobar que una compra cuenta una sola vez.'},
+ {q:'¿Por qué no coinciden Google Ads, Meta y mi analítica?',a:'Cada herramienta puede asignar una venta a una campaña con reglas y periodos distintos. Comparamos las fechas, el evento que se cuenta y los posibles duplicados con los pedidos o cierres que registra tu negocio.'},
+ {q:'¿Qué es la API de conversiones de Meta?',a:'Es una vía para enviar a Meta eventos desde un servidor o una integración, como una compra confirmada. Si el mismo evento llega también desde el navegador, comprobamos que se identifique correctamente para evitar duplicados.'},
+ {q:'¿Qué es Consent Mode v2 y me afecta?',a:'Es la configuración que comunica a las etiquetas de Google las elecciones de consentimiento del visitante. Si usas estas etiquetas, revisamos cómo reciben la señal de tu banner al aceptar, rechazar o cambiar las preferencias.'},
+ {q:'¿Qué es el tracking de conversiones y qué conviene medir?',a:'El tracking de conversiones registra acciones que importan a tu negocio. En una tienda suele interesar el pedido confirmado y su valor. Si vendes mediante un comercial, conviene distinguir consulta, oportunidad válida y venta registrada.'},
+ {q:'¿Cuánto se tarda en dejarlo configurado?',a:'El plazo depende de los accesos, las plataformas y los cambios que requiera tu web o tu CRM. Tras revisar esos puntos, te proponemos un alcance y un calendario que puedas contrastar con tu equipo.'},
+ {q:'¿Necesito cambiar mi web o mi CRM?',a:'Podemos empezar por lo que ya utilizas. Si tu tienda, tu CRM o una pasarela externa limita la medición, te explicamos qué se puede comprobar y qué tendría que habilitar el proveedor.'},
+ {q:'¿Cómo se envían las ventas del CRM a Google y Meta?',a:'Acordamos qué estado del CRM confirma una venta y con qué datos se puede relacionar con una campaña. Si la integración lo permite, enviamos el evento y el valor acordados y comprobamos su recepción.'},
+ {q:'¿Qué recibo al terminar?',a:'En una auditoría recibes un diagnóstico con los fallos detectados, su prioridad y la forma de comprobar cada corrección. Si también contratas la implementación, documentamos los eventos configurados, las pruebas realizadas y las limitaciones que sigan abiertas.'},
+];
+---
+<FAQ items={items} tracking />

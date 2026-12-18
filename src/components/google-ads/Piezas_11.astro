@@ -1,0 +1,11 @@
+---
+import ArrowIcon from '../shared/ArrowIcon.astro';
+const cards = [
+ {title:'Publicidad en redes sociales',text:'Google recoge la demanda; las redes la crean. Creatividad con equipo audiovisual propio en Meta, TikTok y LinkedIn para que más gente acabe buscándote por tu nombre.',tags:['Meta','TikTok'],href:'/publicidad-en-redes-sociales',link:'Ver redes sociales'},
+ {title:'Web, UX y CRO',text:'El clic ya lo pagas; falta que convierta. Una página de destino por campaña, mapas de calor y pruebas A/B para sacar más clientes del mismo presupuesto.',tags:['Páginas de destino','CRO'],href:'/web-ux-cro',link:'Ver web, UX y CRO'},
+ {title:'CRM y automatización',text:'Un contacto sin respuesta es inversión perdida. Conectamos HubSpot, HighLevel o Kommo con Google Ads: respuesta en minutos y cada venta devuelta a la campaña que la trajo.',tags:['CRM','Seguimiento'],href:'/crm-y-automatizacion',link:'Ver CRM y automatización'},
+ {title:'Inteligencia artificial',text:'Simulación de resultados antes de invertir, pujas alimentadas con tus ventas y anuncios en ChatGPT para estar también donde se pregunta, no solo donde se busca.',tags:['Simulación','ChatGPT Ads'],href:'/inteligencia-artificial',link:'Ver inteligencia artificial'},
+ {title:'SEO, GEO y contenidos',text:'El tráfico que no se paga. Las búsquedas que ya convierten en tus campañas nos dicen qué contenidos crear para que te encuentren Google y los asistentes de IA.',tags:['SEO','GEO'],href:'/seo-geo-contenidos',link:'Ver SEO y GEO'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Google Ads rinde más <span>con<br /> estas piezas.</span></h2><p>El anuncio trae la visita. Estas piezas hacen que acabe en venta.</p></div><div class="paid-related-grid">{cards.map((card,i)=><article class="paid-related-card"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><a class="paid-arrow" href={card.href} aria-label={`Conocer ${card.title}`}><ArrowIcon /></a><h3>{card.title}</h3><p>{card.text}</p><div class="paid-tags">{card.tags.map(tag=><span>{tag}</span>)}</div><a class="paid-link" href={card.href}>{card.link} <ArrowIcon direction="right" /></a></article>)}</div></div></section>

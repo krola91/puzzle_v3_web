@@ -1,0 +1,9 @@
+---
+const cards = [
+ {label:'Frente a los datos que no cuadran',title:'Contrastamos cada plataforma con tus ventas reales.',text:'Google, Meta y tu analítica nunca dicen lo mismo. Cruzamos sus datos con tu CRM o tu tienda y te decimos cuánto infla o se queda corta cada una.'},
+ {label:'Frente a las ventas que el navegador no ve',title:'Etiquetado en servidor y API de conversiones.',text:'Bloqueadores, cookies y cambios de dispositivo hacen que se pierdan conversiones. Las enviamos desde tu servidor para recuperarlas.'},
+ {label:'Frente a medir formularios',title:'Medimos ventas, no envíos de formulario.',text:'Importamos las ventas de tu CRM como conversiones, para que Google y Meta optimicen hacia clientes y no hacia contactos que nunca compran.'},
+ {label:'Frente a depender de quien lleva tus campañas',title:'Auditamos tu medición aunque las campañas las lleve otro.',text:'Puedes contratar solo la medición. Revisamos tu cuenta y tu etiquetado con acceso de lectura y entregamos un informe que puede aplicar tu agencia o tu equipo.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>¿Por qué revisar tu medición<br /><span>con Puzzle Marketing?</span></h2><p>Porque no vendemos una herramienta: comprobamos que tus números sean verdad.</p></div><div class="paid-why-grid">{cards.map((card,i)=><article class="paid-why-card"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><span class="paid-badge">{card.label}</span><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></div></section>

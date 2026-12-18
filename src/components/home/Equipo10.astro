@@ -1,4 +1,5 @@
 ---
+import ArrowIcon from '../shared/ArrowIcon.astro';
 import romi from '../../assets/images/INICIO/imagen_43_romi.webp';
 import joselyn from '../../assets/images/INICIO/imagen_41_joselyn.webp';
 import andres from '../../assets/images/INICIO/imagen_33_andres.webp';
@@ -28,7 +29,7 @@ const team = [
     <p class="team-eyebrow">Las personas que encajan las piezas</p>
     <div class="team-heading"><h2 id="team-title">Más de 15 años<br /> convirtiendo inversión <span>en<br class="desktop-break" /> ventas.</span></h2><p>{agency ? 'Puzzle Marketing es una agencia de marketing digital con sede en Alicante y clientes en toda España. Diez especialistas, sin intermediarios: hablas siempre con quien hace el trabajo.' : 'Desde Alicante coordinamos los proyectos de Puzzle España. Tendrás una persona de referencia que reúne al equipo de campañas, creatividad y medición cuando tu proyecto lo necesita.'}</p></div>
     <div class="team-grid">{team.map((member) => <article class="team-card"><div class="team-photo">{member.image && <img src={member.image.src} alt={`Retrato de ${member.name}`} width={member.image.width} height={member.image.height} loading="lazy" />}</div><div class="team-info"><h3>{member.name}</h3><p>{member.role}</p></div></article>)}</div>
-    <a class="team-link" href="/la-agencia">Conocer la agencia <span aria-hidden="true">›</span></a>
+    <a class="team-link" href="/la-agencia">Conocer la agencia <ArrowIcon direction="right" /></a>
   </div>
 </section>
 <style>

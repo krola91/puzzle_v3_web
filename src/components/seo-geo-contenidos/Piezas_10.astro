@@ -1,0 +1,11 @@
+---
+import ArrowIcon from '../shared/ArrowIcon.astro';
+const cards = [
+ {title:'Paid media',text:'Toda tu inversión publicitaria como un solo presupuesto: Google, Meta, TikTok, LinkedIn y ChatGPT Ads, repartido según lo que vende cada canal.',tags:['Google','Meta'],href:'/paid-media',link:'Ver paid media'},
+ {title:'Google Ads',text:'Quien busca en Google ya ha decidido comprar. Búsqueda, Performance Max, Shopping y YouTube en tu cuenta, con tus ventas reales devueltas a Google.',tags:['Búsqueda','PMax'],href:'/google-ads',link:'Ver Google Ads'},
+ {title:'Web, UX y CRO',text:'El clic ya lo pagas; falta que convierta. Una página de destino por campaña, mapas de calor y pruebas A/B para sacar más clientes del mismo presupuesto.',tags:['Páginas de destino','CRO'],href:'/web-ux-cro',link:'Ver web, UX y CRO'},
+ {title:'CRM y automatización',text:'Un contacto sin respuesta es inversión perdida. Conectamos HubSpot, HighLevel o Kommo con tus campañas para dar respuesta en minutos y seguir cada venta.',tags:['CRM','Seguimiento'],href:'/crm-y-automatizacion',link:'Ver CRM y automatización'},
+ {title:'Inteligencia artificial',text:'Simulación de resultados antes de invertir y un agente que atiende y agenda a cualquier hora. Siempre con una persona al mando.',tags:['Simulación','Agente IA'],href:'/inteligencia-artificial',link:'Ver inteligencia artificial'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>El SEO rinde más <span>con estas<br /> piezas.</span></h2><p>El SEO trae la visita sin pagar por clic. Estas piezas aceleran y cierran.</p></div><div class="paid-related-grid">{cards.map((card,i)=><article class="paid-related-card"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><a class="paid-arrow" href={card.href} aria-label={`Conocer ${card.title}`}><ArrowIcon /></a><h3>{card.title}</h3><p>{card.text}</p><div class="paid-tags">{card.tags.map(tag=><span>{tag}</span>)}</div><a class="paid-link" href={card.href}>{card.link} <ArrowIcon direction="right" /></a></article>)}</div></div></section>

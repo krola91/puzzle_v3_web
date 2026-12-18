@@ -1,0 +1,16 @@
+---
+import img1 from '../../assets/images/PUBLICIDAD EN REDES/imagen_61_1.webp';
+import img2 from '../../assets/images/PUBLICIDAD EN REDES/imagen_62_2.webp';
+import img3 from '../../assets/images/PUBLICIDAD EN REDES/imagen_63_3.webp';
+import img4 from '../../assets/images/PUBLICIDAD EN REDES/imagen_64_4.webp';
+import img5 from '../../assets/images/PUBLICIDAD EN REDES/imagen_65_5.webp';
+import ButtonIcon from '../shared/ButtonIcon.astro';
+const cards = [
+ {image:img1,title:'Tu negocio y tu comprador',subtitle:'A quién hay que parar el dedo.',text:'Margen, ticket medio y quién compra de verdad. De ahí salen los públicos y lo que puedes pagar por un cliente. Te llevas: tu coste objetivo y tus públicos prioritarios.'},
+ {image:img2,title:'Auditoría de cuentas y creatividades',subtitle:'Qué anuncios venden y cuáles solo gustan.',text:'Revisamos estructura, públicos, frecuencia, creatividades y píxel de lo que hay hoy en Meta, TikTok y LinkedIn. Te llevas: un informe con lo que cortaríamos y lo que falta medir.'},
+ {image:img3,title:'Medición y plan creativo',subtitle:'Que la plataforma vea ventas.',text:'API de conversiones, catálogo y eventos verificados. Y un plan de piezas por público: qué se graba, con qué gancho y para qué fase. Te llevas: el seguimiento verificado y el plan de creatividades.'},
+ {image:img4,title:'Lanzamiento y pruebas',subtitle:'Cada semana, piezas nuevas a prueba.',text:'Varios conjuntos de públicos y creatividades en paralelo. Lo que vende recibe más inversión; lo que no, se retira. Te llevas: informe semanal con ganadores y descartes.'},
+ {image:img5,title:'Escalado',subtitle:'Más presupuesto solo donde vuelve.',text:'Reunión mensual con dirección: coste por cliente, ROI por plataforma y qué públicos y piezas se amplían. Te llevas: panel abierto con ventas reales por campaña.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Cómo gestionamos <span>tus<br /> campañas en redes.</span></h2><p>Cinco fases. En cada una te llevas algo concreto.</p></div><div class="paid-process-grid">{cards.map((card,i)=><article class="paid-process-card paid-glow"><div class="process-image"><img src={card.image.src} alt="" width={card.image.width} height={card.image.height} loading="lazy" /><span>{String(i+1).padStart(2,'0')}</span></div><div class="process-body"><h3>{card.title}</h3><strong>{card.subtitle}</strong><p>{card.text}</p></div></article>)}<article class="paid-process-result paid-glow"><h3>El resultado</h3><strong>Anuncios que venden, no que gustan.</strong><p>Creatividades renovadas cada semana, públicos separados por momento de compra y ventas reales por campaña en tu panel.</p></article></div><div class="paid-process-bottom"><strong>¿Empezamos por tus números?</strong><a class="paid-cta button-motion" href="/contacto">Hablar con un especialista <ButtonIcon /></a></div></div></section>

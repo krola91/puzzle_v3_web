@@ -1,0 +1,16 @@
+---
+import img1 from '../../assets/images/PAID MEDIA/imagen_55_1.webp';
+import img2 from '../../assets/images/PAID MEDIA/imagen_56_2.webp';
+import img3 from '../../assets/images/PAID MEDIA/imagen_57_3.webp';
+import img4 from '../../assets/images/PAID MEDIA/imagen_58_4.webp';
+import img5 from '../../assets/images/PAID MEDIA/imagen_59_5.webp';
+import ButtonIcon from '../shared/ButtonIcon.astro';
+const cards = [
+ {image:img1,title:'Entendemos tu negocio',subtitle:'Antes de tocar una campaña.',text:'Márgenes, ticket medio, cliente ideal y proceso comercial. Sin saber cuánto puedes pagar por un cliente, cualquier coste por clic es una opinión. Te llevas: tu coste máximo por cliente, calculado.'},
+ {image:img2,title:'Auditoría de cuentas y medición',subtitle:'Qué funciona, qué gasta y qué no se mide.',text:'Auditamos campañas y medición con acceso de lectura. Recibes una lista priorizada de qué conservar, qué corregir y quién puede aplicarlo. Tu agencia puede seguir gestionando las cuentas.'},
+ {image:img3,title:'Estudio y reparto del presupuesto',subtitle:'Dónde está tu cliente, ahí va la inversión.',text:'Comparamos dónde está la demanda, qué presupuesto tienes y qué podemos medir. Recibes un plan por canal con objetivos y supuestos para valorar los escenarios.'},
+ {image:img4,title:'Lanzamiento y pruebas semanales',subtitle:'Nada se queda fijo.',text:'Probamos mensajes, públicos y creatividades. Dejamos por escrito cada cambio, por qué lo hicimos y qué señal necesitamos antes de ampliar la inversión.'},
+ {image:img5,title:'Escalado con dirección',subtitle:'Más presupuesto solo donde vuelve.',text:'Reunión mensual con dirección: coste por cliente, retorno por canal y decisión de presupuesto para el mes siguiente. Te llevas: un panel abierto que tu dirección financiera puede auditar.'},
+];
+---
+<section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>Cómo gestionamos<br /><span>tu inversión.</span></h2><p>Cinco fases. En cada una te llevas algo concreto.</p></div><div class="paid-process-grid">{cards.map((card,i)=><article class="paid-process-card paid-glow"><div class="process-image"><img src={card.image.src} alt="" width={card.image.width} height={card.image.height} loading="lazy" /><span>{String(i+1).padStart(2,'0')}</span></div><div class="process-body"><h3>{card.title}</h3><strong>{card.subtitle}</strong><p>{card.text}</p></div></article>)}<article class="paid-process-result paid-glow"><h3>El resultado</h3><strong>Sabes cuánto vuelve por cada euro.</strong><p>En una misma revisión ves el gasto, los resultados registrados y las decisiones de presupuesto para el siguiente periodo.</p></article></div><div class="paid-process-bottom"><strong>¿Empezamos por tus números?</strong><a class="paid-cta button-motion" href="/contacto">Hablar con un especialista <ButtonIcon /></a></div></div></section>

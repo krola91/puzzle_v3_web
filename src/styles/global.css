@@ -30,3 +30,8 @@ h1,h2,h3,h4,h5,h6,button,.button{font-family:Manrope,sans-serif}
 .button-motion .button-icon__arrow { width: 18px; height: 18px; object-fit: contain; }
 .button.button-motion:hover .button-icon__arrow--copy, .button.button-motion:focus-visible .button-icon__arrow--copy { filter: brightness(0); }
 .button-motion .button-icon__arrow:first-child { rotate: -45deg; }
+.site-arrow-icon{display:inline-block;width:14px;height:14px;object-fit:contain;vertical-align:middle;flex:none;filter:brightness(0)}
+.site-arrow-icon--up-right{transform:rotate(-45deg)}
+.site-arrow-icon--left{transform:rotate(180deg)}
+.service-card:hover .service-arrow .site-arrow-icon,.service-card:focus-within .service-arrow .site-arrow-icon,.paid-white-card:hover .paid-arrow .site-arrow-icon,.faq-question[aria-pressed='true'] .faq-arrow .site-arrow-icon{filter:brightness(0) invert(1)}
+.service-link .site-arrow-icon,.sales-footer .site-arrow-icon,.team-link .site-arrow-icon,.intro-copy a .site-arrow-icon,.faq-heading a .site-arrow-icon,.paid-link .site-arrow-icon{width:10px;height:10px;margin-left:4px}
