@@ -8,7 +8,7 @@ const budgets = ['1.000–2.999 €', '3.000–4.999 €', '5.000–7.999 €', 
 <section class:list={['contact-section', { 'contact-section-seo': seo }]} id="contacto" aria-labelledby="contact-title">
   <div class="contact-inner">
     <div class="contact-copy">{consulting ? <h2 id="contact-title">Hablemos de <span>tu<br /> estrategia.</span></h2> : seo ? <h2 id="contact-title">Hablemos de<br /><span>cómo te<br /> encuentran.</span></h2> : ia ? <h2 id="contact-title">Hablemos de <span>dónde te ayuda<br /> la IA.</span></h2> : crm ? <h2 id="contact-title">Hablemos de <span>tus<br /> contactos y tus<br /> cierres.</span></h2> : web ? <h2 id="contact-title">Hablemos de <span>tu<br /> web y de lo que<br /> convierte.</span></h2> : tracking ? <h2 id="contact-title">Hablemos de <span>tu<br /> medición.</span></h2> : social ? <h2 id="contact-title">Hablemos de <span>tus<br /> campañas en<br /> redes sociales.</span></h2> : google ? <h2 id="contact-title">Hablemos de <span>tu<br /> cuenta de<br /> Google Ads.</span></h2> : paid ? <h2 id="contact-title">Pide<br /> presupuesto<br /> para <span>tus<br /> campañas.</span></h2> : <h2 id="contact-title">Cuéntanos qué<br /> resultados<br /><span>quieres<br /> conseguir.</span></h2>}<p aria-label={description}><span class="typing-text" aria-hidden="true">{description}</span></p></div>
-    <form class="contact-form">
+    <form class="contact-form" id="Contacto_form_web" name="Contacto_form_web" data-endpoint={import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT || ''} novalidate>
       <div class="form-grid">
         <div class="field"><label for="contact-name">Nombre</label><input id="contact-name" name="nombre" placeholder="Tu nombre" autocomplete="name" required /></div>
         <div class="field"><label for="contact-company">Empresa</label><input id="contact-company" name="empresa" placeholder="Nombre de la empresa" autocomplete="organization" required /></div>
@@ -59,5 +59,47 @@ const budgets = ['1.000–2.999 €', '3.000–4.999 €', '5.000–7.999 €', 
     observer.observe(section);
   }
   const form = section?.querySelector<HTMLFormElement>('.contact-form');
-  form?.addEventListener('submit', (event) => { event.preventDefault(); const status = form.querySelector<HTMLElement>('.form-status'); if (status) status.textContent = 'El envío del formulario aún no está disponible.'; });
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.form-status');
+    const submit = form.querySelector<HTMLButtonElement>('.contact-submit');
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement>('input[required]'));
+    const validate = (field: HTMLInputElement) => {
+      const missing = !field.value.trim();
+      const invalidEmail = !missing && field.type === 'email' && field.validity.typeMismatch;
+      field.setCustomValidity(missing ? 'Por favor, completa este campo obligatorio.' : invalidEmail ? 'Introduce un correo electrónico válido.' : '');
+      field.setAttribute('aria-invalid', String(missing || invalidEmail));
+      return !missing && !invalidEmail;
+    };
+    fields.forEach((field) => field.addEventListener('input', () => {
+      field.setCustomValidity('');
+      field.removeAttribute('aria-invalid');
+    }));
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const valid = fields.map(validate).every(Boolean);
+      if (!valid) {
+        if (status) status.textContent = 'Por favor, completa los campos obligatorios e introduce un correo válido.';
+        form.reportValidity();
+        return;
+      }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        if (submit) submit.disabled = true;
+        if (status) status.textContent = 'Envío de ejemplo completado con éxito. Te redirigiremos en unos segundos.';
+        window.setTimeout(() => { window.location.assign('/gracias-por-su-registro'); }, 2000);
+        return;
+      }
+      if (submit) submit.disabled = true;
+      if (status) status.textContent = 'Enviando solicitud…';
+      try {
+        const response = await fetch(endpoint, { method: 'POST', body: new FormData(form) });
+        if (!response.ok) throw new Error('No se pudo enviar la solicitud.');
+        if (status) status.textContent = 'Tu solicitud se ha enviado con éxito. Te redirigiremos en unos segundos.';
+        window.setTimeout(() => { window.location.assign('/gracias-por-su-registro'); }, 2000);
+      } catch {
+        if (status) status.textContent = 'Ha ocurrido un error. Inténtalo de nuevo.';
+        if (submit) submit.disabled = false;
+      }
+    });
+  }
 </script>

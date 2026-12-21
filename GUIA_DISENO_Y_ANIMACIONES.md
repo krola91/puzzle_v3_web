@@ -90,7 +90,7 @@ Hay colores de apoyo definidos localmente, entre ellos grises como `#a8aeb9`, `#
 
 `Layout.astro` reúne `SEO`, navegación, cursor, contenido principal, footer, navegación móvil, escritura de títulos y adaptaciones móviles. Incluye un enlace para saltar al contenido.
 
-`SEO.astro` recibe el título y la descripción de cada página. El home activa `homeSocial`, que añade canonical y etiquetas de texto Open Graph y X usando `Astro.site`. Las etiquetas de imagen social se generan únicamente si se proporciona `socialImage`: todavía falta una versión de marca con suficiente resolución y una imagen pública 1200 × 630. No duplicar `<title>`, descripción, favicon o etiquetas sociales desde secciones individuales.
+`SEO.astro` recibe el título y la descripción de cada página. El home activa `homeSocial`, que añade canonical y etiquetas de texto Open Graph y X usando `Astro.site`. Las etiquetas de imagen social se generan únicamente si se proporciona `socialImage`: el home usa `public/images/puzzle-social-home.png` (1200 × 630), generado a partir de `src/assets/images/shared/favicon-color.svg`. No duplicar `<title>`, descripción, favicon o etiquetas sociales desde secciones individuales.
 
 ### Navegación de escritorio y tablet
 
@@ -237,7 +237,7 @@ Grupos actualmente registrados: tarjetas de problemas, servicios, equipo, difere
 
 - La página `/web-ux-cro` organiza sus secciones numeradas en `src/components/web-ux-cro/` y reutiliza los componentes y estilos de servicios. Su segunda sección anima la entrada de una maqueta de navegador y revela sus elementos de forma escalonada; el resplandor naranja sigue al puntero y el contenido permanece visible con movimiento reducido o sin JavaScript. La cifra de conversiones de la maqueta es ilustrativa.
 
-- El SEO social del home está preparado, pero falta una imagen social de 1200 × 630 px y una fuente nítida del símbolo. No crear una URL de imagen social inexistente.
+- El SEO social del home usa la imagen pública `public/images/puzzle-social-home.png` (1200 × 630), basada en el SVG original `src/assets/images/shared/favicon-color.svg`. La URL absoluta se obtiene de `site` en `astro.config.mjs`.
 - Los casos distintos de Ridere tienen contenido pendiente en el bloque de casos; los datos del panel de inversión son ilustrativos.
 - El formulario y la reserva no están conectados a servicios reales.
 - Algunos enlaces de servicios y páginas legales apuntan a rutas aún no creadas.
