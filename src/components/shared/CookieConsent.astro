@@ -1,0 +1,43 @@
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Preferencias de cookies" hidden>
+  <div class="cookie-content">
+    <h2>Tu privacidad importa</h2>
+    <p>Usamos almacenamiento necesario para recordar tus preferencias. Con tu permiso, podemos usar herramientas de analítica para medir el uso de la web. <a href="/cookies">Política de cookies</a> · <a href="/privacidad">Privacidad</a></p>
+    <div class="cookie-actions"><button type="button" data-cookie="accept">Aceptar todas</button><button type="button" data-cookie="reject">Rechazar opcionales</button><button type="button" data-cookie="settings" aria-expanded="false" aria-controls="cookie-settings">Configurar preferencias</button></div>
+    <div class="cookie-settings" id="cookie-settings" hidden>
+      <div><strong>Necesarias</strong><p>Permiten recordar tu elección de cookies.</p><span>Siempre activas</span></div>
+      <label><span><strong>Analítica</strong><small>Medición del uso de la web.</small></span><input type="checkbox" id="cookie-analytics" /></label>
+      <button type="button" data-cookie="save">Guardar preferencias</button>
+    </div>
+    <p class="cookie-status" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<style>
+.cookie-banner[hidden],.cookie-settings[hidden]{display:none}.cookie-banner{position:fixed;z-index:1000;left:20px;right:20px;bottom:20px;color:#111}.cookie-content{max-width:1050px;margin:auto;padding:24px;background:#fff;border:1px solid #e7e3de;border-radius:22px;box-shadow:0 12px 45px #0005}.cookie-content h2{font:800 22px Manrope,sans-serif;letter-spacing:-.03em;margin:0 0 10px}.cookie-content p{font-size:14px;line-height:1.5;margin:0 0 16px;color:#444}.cookie-content a{color:#a84400;text-decoration:underline}.cookie-actions{display:flex;flex-wrap:wrap;gap:10px}.cookie-content button{border:2px solid #111;border-radius:50px;background:#111;color:#fff;min-height:44px;padding:10px 18px;font:700 13px Manrope,sans-serif;cursor:pointer}.cookie-content button:hover,.cookie-content button:focus-visible{background:#ff6a00;color:#111}.cookie-content button:focus-visible,.cookie-content input:focus-visible{outline:3px solid #f60;outline-offset:3px}.cookie-settings{border-top:1px solid #e5e2df;margin-top:18px;padding-top:12px}.cookie-settings>div,.cookie-settings label{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px 0}.cookie-settings>div{flex-wrap:wrap}.cookie-settings>div p{width:100%;order:2;margin:0;font-size:12px}.cookie-settings label small{display:block;color:#555;margin-top:4px}.cookie-settings input{width:22px;height:22px;accent-color:#e85d00}.cookie-settings button{margin-top:8px}.cookie-content .cookie-status{margin:8px 0 0;color:#a12617}.cookie-status:empty{display:none}@media(max-width:700px){.cookie-banner{left:10px;right:10px;bottom:calc(90px + env(safe-area-inset-bottom));max-height:calc(100dvh - 105px);overflow-y:auto}.cookie-content{padding:18px}.cookie-actions button{flex:1 1 145px}.cookie-actions button:last-child{flex-basis:100%}}
+.cookie-banner{left:20px;right:auto;width:min(410px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow-y:auto}.cookie-content{padding:20px;border-top:4px solid #ff6a00;border-radius:18px}.cookie-content h2{font-size:20px}.cookie-content p{font-size:13px}.cookie-actions button{flex:1 1 145px}.cookie-actions button:last-child{flex-basis:100%;background:#fff;color:#111}.cookie-actions button:last-child:hover,.cookie-actions button:last-child:focus-visible{background:#ff6a00;color:#111}@media(max-width:700px){.cookie-banner{left:10px;right:auto;width:min(410px,calc(100vw - 20px));bottom:calc(90px + env(safe-area-inset-bottom));max-height:calc(100dvh - 105px)}.cookie-content{padding:16px}}
+</style>
+<script>
+  type Consent = { analytics: boolean };
+  type ConsentAPI = { read: () => Consent | null; save: (analytics: boolean) => boolean };
+  const api = (window as Window & { puzzleConsent?: ConsentAPI }).puzzleConsent;
+  const banner = document.querySelector<HTMLElement>('#cookie-banner');
+  const settings = document.querySelector<HTMLElement>('#cookie-settings');
+  const analytics = document.querySelector<HTMLInputElement>('#cookie-analytics');
+  const toggle = banner?.querySelector<HTMLButtonElement>('[data-cookie="settings"]');
+  const status = banner?.querySelector<HTMLElement>('.cookie-status');
+  if (api && banner && settings && analytics && toggle) {
+    const open = (configure = false) => {
+      const current = api.read(); analytics.checked = current?.analytics ?? false;
+      banner.hidden = false; settings.hidden = !configure; toggle.setAttribute('aria-expanded', String(configure));
+      if (configure) settings.querySelector<HTMLElement>('input')?.focus();
+    };
+    if (!api.read()) open();
+    toggle.addEventListener('click', () => { settings.hidden = !settings.hidden; toggle.setAttribute('aria-expanded', String(!settings.hidden)); });
+    banner.querySelectorAll<HTMLButtonElement>('[data-cookie="accept"], [data-cookie="reject"], [data-cookie="save"]').forEach(button => button.addEventListener('click', () => {
+      const action = button.dataset.cookie;
+      const saved = api.save(action === 'accept' || (action === 'save' && analytics.checked));
+      if (!saved) { if (status) status.textContent = 'No se han podido guardar tus preferencias en este navegador.'; return; }
+      banner.hidden = true;
+    }));
+    document.querySelectorAll<HTMLElement>('[data-open-cookie-settings]').forEach(button => button.addEventListener('click', () => open(true)));
+  }
+</script>
