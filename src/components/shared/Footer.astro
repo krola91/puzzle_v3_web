@@ -14,7 +14,7 @@ const agency = [
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
-      <div class="footer-about"><a class="footer-logo" href="/" aria-label="Puzzle Marketing, inicio"><img src={logo.src} alt="Puzzle Marketing" width={logo.width} height={logo.height} /></a><p>Agencia de marketing digital en Alicante.<br />Marketing que se mide en ventas.</p><a class="footer-cta button-motion" href="/#contacto">Solicitar presupuesto <ButtonIcon /></a></div>
+      <div class="footer-about"><a class="footer-logo" href="/" aria-label="Puzzle Marketing, inicio"><img src={logo.src} alt="Puzzle Marketing" width={logo.width} height={logo.height}  loading="lazy" /></a><p>Agencia de marketing digital en Alicante.<br />Marketing que se mide en ventas.</p><a class="footer-cta button-motion" href="/contacto#reserva">Solicitar presupuesto <ButtonIcon /></a></div>
       <div class="footer-column"><h3>Servicios</h3><ul>{services.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul></div>
       <div class="footer-column"><h3>Agencia</h3><ul>{agency.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul></div>
       <div class="footer-column"><h3>España</h3><ul><li><a href="tel:+34617490609">+34 617 49 06 09</a></li><li><a href="mailto:info@puzzlemarketing.es">info@puzzlemarketing.es</a></li><li>Cl. Bazán, 31, 03001 Alicante</li></ul></div>

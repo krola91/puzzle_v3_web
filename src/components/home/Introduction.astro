@@ -21,7 +21,7 @@ const rejected = ['Clics sin ventas', 'Métricas de vanidad', 'Informes de relle
           <ul>{measured.map((item) => <li><span class="item-icon" aria-hidden="true">✓</span><span>{item}</span></li>)}</ul>
         </div>
       </article>
-      <div class="puzzle-badge" aria-hidden="true"><img src={icon.src} alt="" /></div>
+      <div class="puzzle-badge" aria-hidden="true"><img src={icon.src} alt=""  loading="lazy" /></div>
       <article class="comparison-card rejected reveal">
         <div class="card-heading"><h4>Lo que no vendemos</h4><span class="heading-icon" aria-hidden="true">×</span></div>
         <ul>{rejected.map((item) => <li><span class="item-icon" aria-hidden="true">×</span><span>{item}</span></li>)}</ul>

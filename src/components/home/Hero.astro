@@ -31,12 +31,12 @@ const platforms = ['Google Ads', 'Meta Ads', 'TikTok Ads', 'LinkedIn Ads', 'Spot
       <p class="small-label">Gestionamos tus campañas en</p>
       <ul>{platforms.map((platform) => <li class="platform-name">{platform}<span class="platform-reveal" aria-hidden="true">{platform}</span></li>)}</ul>
     </div>}
-    <a class="hero-cta button-motion" href="/contacto">Habla con un especialista <ButtonIcon /></a>
+    <a class="hero-cta button-motion" href="/contacto#reserva">Habla con un especialista <ButtonIcon /></a>
     <div class="brands">
       <p class="small-label">Marcas que ya miden sus resultados con Puzzle Marketing</p>
       <div class="brand-marquee" aria-label="Marcas que confían en Puzzle Marketing">
         <div class="brand-track">
-          {[0, 1].map((copy) => <ul class="brand-group" aria-hidden={copy === 1 ? 'true' : undefined}>{brands.map((brand) => <li><img src={brand.image.src} alt={brand.name} width={brand.image.width} height={brand.image.height} loading="lazy" /></li>)}</ul>)}
+          {[0, 1].map((copy) => <ul class="brand-group" aria-hidden={copy === 1 ? 'true' : undefined}>{brands.map((brand) => <li><img src={brand.image.src} alt={brand.name} width={brand.image.width} height={brand.image.height}  loading="eager" fetchpriority="high" /></li>)}</ul>)}
         </div>
       </div>
     </div>
