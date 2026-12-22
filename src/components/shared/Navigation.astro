@@ -23,7 +23,7 @@ const services = [
   <nav class="navigation" aria-label="Navegación principal">
     <a class="nav-logo" href="/" aria-label="Puzzle Marketing, inicio"><img src={logo.src} alt="Puzzle Marketing" width={logo.width} height={logo.height}  loading="lazy" /></a>
     <div class="desktop-menu"><ul><li class="services-trigger"><button type="button" class="services-button" aria-expanded="false" aria-controls="services-mega">Servicios <img src={serviceArrow.src} alt="" width="11" height="11"  loading="lazy" /></button></li>{links.slice(1).map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul></div>
-    <div class="nav-action"><a class="nav-cta button-motion" href="/contacto#reserva">Solicitar presupuesto <ButtonIcon /></a></div>
+    <div class="nav-action"><a class="nav-cta button-motion" href="/contacto#contacto">Solicitar presupuesto <ButtonIcon /></a></div>
     <div class="mega-wrap" id="services-mega" hidden>
       <div class="mega-menu">
         <div class="mega-main"><p class="mega-eyebrow">SOLUCIONES PARA TU NEGOCIO</p><div class="mega-grid">{services.map((service) => <a class="mega-service" href={service.href}><span class="mega-icon" aria-hidden="true">{service.icon}</span><span><strong>{service.label}</strong><small>{service.description}</small></span></a>)}</div></div>
@@ -35,7 +35,7 @@ const services = [
       <summary aria-label="Abrir o cerrar menú"><span></span><span></span></summary>
       <div class="mobile-panel">
         <ul>{links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}</ul>
-        <a class="nav-cta button-motion" href="/contacto#reserva">Solicitar presupuesto <ButtonIcon /></a>
+        <a class="nav-cta button-motion" href="/contacto#contacto">Solicitar presupuesto <ButtonIcon /></a>
       </div>
     </details>
   </nav>

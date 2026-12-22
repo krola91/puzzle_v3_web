@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from './Hero_1.astro';
+import Revision from './Revision_2.astro';
+import Plataformas from './Plataformas_3.astro';
+import Casos from './Casos_4.astro';
+import Compromisos from './Compromisos_5.astro';
+import Proceso from './Proceso_6.astro';
+import Presupuesto from './Presupuesto_7.astro';
+import Preguntas from './Preguntas_8.astro';
+import '../../styles/paid-media.css';
+interface Props { version: 1 | 2; }
+const { version } = Astro.props;
+const title = version === 1 ? '¿Qué campañas traen clientes? | Puzzle Marketing' : 'Tu agencia te manda informes. ¿Y las ventas? | Puzzle Marketing';
+const description = version === 1 ? 'Revisamos tus campañas, tu medición y el recorrido de cada oportunidad hasta la venta.' : 'Gestionamos tu inversión publicitaria y medimos tus campañas hasta la venta.';
+---
+<Layout title={title} description={description} landing>
+  <Hero version={version} />
+  <Revision version={version} />
+  <Plataformas version={version} />
+  <Casos />
+  <Compromisos />
+  <Proceso version={version} />
+  <Presupuesto version={version} />
+  <Preguntas />
+</Layout>
+<script>
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('.paid-glow').forEach((card) => {
+      card.addEventListener('pointermove', (event) => { const bounds = card.getBoundingClientRect(); card.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`); card.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`); });
+      card.addEventListener('pointerenter', () => card.classList.add('is-hovered'));
+      card.addEventListener('pointerleave', () => card.classList.remove('is-hovered'));
+    });
+  }
+</script>

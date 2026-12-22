@@ -1,5 +1,6 @@
 ---
 import ButtonIcon from '../shared/ButtonIcon.astro';
+import chatgptLogo from '../../assets/images/INICIO/LOGO-CHATGPT.webp';
 const points = [
   { prefix: 'Antes de', accent: 'invertir', text: 'Simulamos contactos, coste y ventas con datos de tu sector y tu zona. Sabes qué puedes esperar antes de gastar un euro.' },
   { prefix: 'En las', accent: 'pujas', text: 'Devolvemos a Google y Meta tus ventas reales, para que su IA busque clientes y no clics.' },
@@ -13,7 +14,7 @@ const points = [
     <h2 id="ai-title">Tus clientes ya preguntan a la IA.<br /><span>Tus campañas tienen que estar ahí.</span></h2>
     <p class="ai-intro">Usamos inteligencia artificial en cuatro puntos de tus campañas, siempre con una persona al<br class="desktop-break" /> mando y con tus ventas como única medida.</p>
     <div class="ai-grid">{points.map((point, index) => <article class="ai-point"><span class="ai-number">{String(index + 1).padStart(2,'0')}</span><div><h3>{point.prefix} <span>{point.accent}</span></h3><p>{point.text}</p></div></article>)}</div>
-    <div class="ai-banner"><div><p class="banner-eyebrow">Nuevo · ChatGPT Ads</p><h3>Publicidad en <span>ChatGPT</span></h3><p>ChatGPT Ads está disponible en España. Valoramos si encaja con tu comprador, qué mensaje<br class="desktop-break" /> probar y qué consultas pueden vincularse al anuncio.</p></div><a class="ai-cta button-motion" href="/inteligencia-artificial">Ver IA y ChatGPT Ads <ButtonIcon /></a></div>
+    <div class="ai-banner"><img class="chatgpt-logo" src={chatgptLogo.src} alt="" width={chatgptLogo.width} height={chatgptLogo.height} loading="lazy" /><div class="ai-banner-copy"><p class="banner-eyebrow">Nuevo · ChatGPT Ads</p><h3>Publicidad en <span>ChatGPT</span></h3><p>ChatGPT Ads está disponible en España. Valoramos si encaja con tu comprador, qué mensaje<br class="desktop-break" /> probar y qué consultas pueden vincularse al anuncio.</p></div><a class="ai-cta button-motion" href="/inteligencia-artificial">Ver IA y ChatGPT Ads <ButtonIcon /></a></div>
   </div>
 </section>
 <style>
@@ -31,6 +32,7 @@ const points = [
   .ai-point h3:hover{transform:scale(1.04)}.ai-point h3 span{color:#e85d00}
   .ai-point p{color:#6b6b6b;font-size:16px;line-height:1.55;margin:0;max-width:490px}
   .ai-banner{display:flex;align-items:center;justify-content:space-between;gap:25px;background:#ff6a00;border-radius:30px;margin:45px 20px 0;padding:clamp(30px,4vw,50px)}
+  .chatgpt-logo{flex:none;width:clamp(55px,6vw,90px);height:auto;object-fit:contain}.ai-banner-copy{flex:1;min-width:0}
   .banner-eyebrow{color:#0b0b0c;margin-bottom:14px}.ai-banner h3{font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-.055em;font-weight:800;margin:0 0 12px}.ai-banner h3 span{color:#fff}
   .ai-banner p:last-child{font-size:16px;line-height:1.5;margin:0}
   .ai-cta{display:inline-flex;align-items:center;justify-content:space-between;flex:none;gap:16px;border-radius:50px;background:#0b0b0c;color:#fff;padding:6px 6px 6px 21px;text-decoration:none;font:700 13px Manrope,sans-serif}

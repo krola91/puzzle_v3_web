@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from './Hero_1.astro';
+import Resultados from './Resultados_2.astro';
+import Casos from './Casos_3.astro';
+import Llamado from './Llamado_4.astro';
+import EquipoYCriterio from './EquipoYCriterio_5.astro';
+import Equipo from './Equipo_6.astro';
+import Compromisos from './Compromisos_7.astro';
+import Presupuesto from './Presupuesto_8.astro';
+import Preguntas from './Preguntas_9.astro';
+import '../../styles/paid-media.css';
+interface Props { version: 1 | 2; }
+const { version } = Astro.props;
+const title = version === 1 ? 'Más contactos. Más ventas | Puzzle Marketing' : 'Resultados para tu equipo | Puzzle Marketing';
+const description = version === 1 ? 'Un equipo propio gestiona tu inversión publicitaria y mide tus campañas hasta la venta.' : 'Conoce al equipo y revisa los resultados de campañas y proyectos medidos hasta la venta.';
+---
+<Layout title={title} description={description} landing localBudget={false}>
+  <Hero version={version} />
+  <Resultados />
+  <Casos />
+  <Llamado />
+  <EquipoYCriterio version={version} />
+  <Equipo />
+  <Compromisos />
+  <Presupuesto version={version} />
+  <Preguntas />
+</Layout>

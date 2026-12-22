@@ -1,0 +1,12 @@
+---
+import PorQue from '../paid-media/PorQue_2.astro';
+interface Props { version: 1 | 2; resultsTeam?: boolean; }
+const { version, resultsTeam = false } = Astro.props;
+const cards = [
+ {label:'Las oportunidades',title:'Seguimos los contactos que llegan a ventas.',text:'Acordamos qué es una consulta válida para tu empresa. Si registras pedidos o cierres en tu tienda o CRM, los ponemos junto a la inversión para decidir qué revisar.'},
+ {label:'El presupuesto',title:'Cada canal tiene un objetivo.',text:'Estudiamos dónde busca tu cliente, cuánto cuesta llegar a él y qué aporta cada canal. Revisamos el reparto cuando las pruebas o los resultados aconsejan cambiarlo.'},
+ {label:'La atribución',title:'Contrastamos los informes con tu CRM o tienda.',text:'Una misma venta puede figurar en dos plataformas. Comparamos periodos y pedidos y explicamos qué se puede atribuir, qué coincide y qué queda sin identificar.'},
+ {label:'Las condiciones',title:'Sabes con qué cuentas al empezar.',text:'Objetivo por escrito antes de empezar, un solo cliente por sector y zona, y las cuentas siempre a tu nombre. Si el trabajo no rinde, lo ves en el panel y te llevas todo tu histórico.'},
+];
+---
+{version === 2 ? <PorQue /> : <section class="paid-section"><div class="paid-container"><div class="paid-heading"><h2>{resultsTeam ? <>Así se coordina el equipo<br /> que <span>lleva tu inversión.</span></> : <>¿Dónde revisar primero si<br /> los <span>informes no cuadran?</span></>}</h2><p>La inversión tiene que ayudarte a tomar decisiones. Para eso miramos lo que pasa después del anuncio, junto a tu equipo de marketing y ventas.</p></div><div class="paid-why-grid">{cards.map((card,i)=><article class="paid-why-card"><div class="paid-number">{String(i+1).padStart(2,'0')}</div><span class="paid-badge">{card.label}</span><h3>{card.title}</h3><p>{card.text}</p></article>)}</div></div></section>}

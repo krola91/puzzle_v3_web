@@ -1,6 +1,8 @@
 ---
 import logo from '../../assets/images/shared/LOGO_PUZZLE.webp';
 import ButtonIcon from './ButtonIcon.astro';
+interface Props { landing?: boolean; }
+const { landing = false } = Astro.props;
 const services = [
   { label: 'Google Ads', href: '/google-ads' }, { label: 'Publicidad en redes sociales', href: '/publicidad-en-redes-sociales' },
   { label: 'Web, UX y CRO', href: '/web-ux-cro' }, { label: 'CRM y automatización', href: '/crm-y-automatizacion' },
@@ -8,16 +10,18 @@ const services = [
 ];
 const agency = [
   { label: 'Consultoría estratégica', href: '/consultoria-estrategica' }, { label: 'La agencia', href: '/la-agencia' },
-  { label: 'Casos de éxito', href: '/casos-de-exito' }, { label: 'Contacto', href: '/#contacto' },
+  { label: 'Casos de éxito', href: '/casos-de-exito' }, { label: 'Contacto', href: '/contacto' },
+  { label: 'Landing A V1', href: '/landing-a-v1' }, { label: 'Landing A V2', href: '/landing-a-v2' },
+  { label: 'Landing B V1', href: '/landing-b-v1' }, { label: 'Landing B V2', href: '/landing-b-v2' },
 ];
 ---
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
-      <div class="footer-about"><a class="footer-logo" href="/" aria-label="Puzzle Marketing, inicio"><img src={logo.src} alt="Puzzle Marketing" width={logo.width} height={logo.height}  loading="lazy" /></a><p>Agencia de marketing digital en Alicante.<br />Marketing que se mide en ventas.</p><a class="footer-cta button-motion" href="/contacto#reserva">Solicitar presupuesto <ButtonIcon /></a></div>
+      <div class="footer-about"><a class="footer-logo" href="/" aria-label="Puzzle Marketing, inicio"><img src={logo.src} alt="Puzzle Marketing" width={logo.width} height={logo.height}  loading="lazy" /></a><p>Agencia de marketing digital en Alicante.<br />Marketing que se mide en ventas.</p><a class="footer-cta button-motion" href={landing ? '#contacto' : '/contacto#contacto'}>Solicitar presupuesto <ButtonIcon /></a></div>
       <div class="footer-column"><h3>Servicios</h3><ul>{services.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul></div>
       <div class="footer-column"><h3>Agencia</h3><ul>{agency.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul></div>
-      <div class="footer-column"><h3>España</h3><ul><li><a href="tel:+34617490609">+34 617 49 06 09</a></li><li><a href="mailto:info@puzzlemarketing.es">info@puzzlemarketing.es</a></li><li>Cl. Bazán, 31, 03001 Alicante</li></ul></div>
+      <div class="footer-column"><h3>España</h3><ul><li><a href="tel:+34617490609">+34 617 49 06 09</a></li><li><a href="mailto:info@puzzlemarketing.es">info@puzzlemarketing.es</a></li><li>Plaça de San Cristóbal, 14, 03002 Alicante</li></ul></div>
     </div>
     <div class="footer-bottom"><p>© {new Date().getFullYear()} Puzzle Marketing · Alicante. Trabajamos en remoto para toda España y el resto del mundo.</p><div><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a> · <button type="button" class="cookie-configure" data-open-cookie-settings>Configurar cookies</button></div></div>
     <p class="footer-slogan" aria-label="Cada pieza, en su sitio."><span class="slogan-white" aria-hidden="true">Cada pieza, </span><span class="slogan-accent" aria-hidden="true">en su sitio.</span></p>
@@ -47,10 +51,14 @@ const agency = [
   const slogan = footer?.querySelector<HTMLElement>('.footer-slogan');
   const first = slogan?.querySelector<HTMLElement>('.slogan-white');
   const second = slogan?.querySelector<HTMLElement>('.slogan-accent');
-  if (slogan && first && second && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const animationKey = 'puzzle_footer_slogan_animated';
+  let alreadyAnimated = false;
+  try { alreadyAnimated = sessionStorage.getItem(animationKey) === '1'; } catch { /* El texto sigue disponible sin almacenamiento. */ }
+  if (slogan && first && second && !alreadyAnimated && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const firstText = first.textContent || ''; const secondText = second.textContent || '';
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
+        try { sessionStorage.setItem(animationKey, '1'); } catch { /* El texto sigue disponible sin almacenamiento. */ }
         observer.disconnect(); let index = 0; first.textContent = ''; second.textContent = '';
         const write = () => { index++; first.textContent = firstText.slice(0, index); second.textContent = secondText.slice(0, Math.max(0, index - firstText.length)); if (index < firstText.length + secondText.length) window.setTimeout(write, 70); };
         write();

@@ -1,0 +1,6 @@
+---
+import Revision from '../landing-a/Revision_2.astro';
+interface Props { version: 1 | 2; }
+const { version } = Astro.props;
+---
+<Revision version={version === 1 ? 2 : 1} resultsTeam={version === 2} />

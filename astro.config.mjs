@@ -5,7 +5,7 @@ import { discoveryFiles } from './src/lib/discovery.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://puzzle-v3-web.vercel.app/',
+  site: 'https://puzzlemarketing.es/',
   integrations: [discoveryFiles()],
   vite: { plugins: [tailwindcss()] },
 });

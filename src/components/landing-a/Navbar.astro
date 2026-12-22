@@ -1,0 +1,17 @@
+---
+import logo from '../../assets/images/shared/LOGO_PUZZLE.webp';
+import ButtonIcon from '../shared/ButtonIcon.astro';
+interface Props { localBudget?: boolean; }
+const { localBudget = true } = Astro.props;
+---
+<header class="landing-nav">
+  <a class="landing-logo" href="/" aria-label="Puzzle Marketing, inicio"><img src={logo.src} alt="Puzzle Marketing" width={logo.width} height={logo.height} /></a>
+  <a class="landing-nav-cta button-motion" href={localBudget ? '#contacto' : '/contacto#contacto'}>Solicitar presupuesto <ButtonIcon /></a>
+</header>
+<style>
+  .landing-nav{position:absolute;z-index:50;top:0;left:0;width:100%;height:120px;display:flex;justify-content:center;align-items:center;padding:20px clamp(20px,4vw,60px)}
+  .landing-logo{display:block;width:155px}.landing-logo img{display:block;width:100%;height:auto}
+  .landing-nav-cta{position:absolute;right:clamp(20px,4vw,60px);display:flex;align-items:center;gap:14px;border-radius:50px;padding:6px 6px 6px 20px;background:#ff6a00;color:#fff;text-decoration:none;font:700 13px Manrope,sans-serif}
+  .landing-nav-cta:hover,.landing-nav-cta:focus-visible{background:#fff;color:#0b0b0c}.landing-nav-cta :global(.button-icon){width:36px;height:36px;border-radius:50%;background:#fff}.landing-nav-cta:hover :global(.button-icon){background:#ff6a00}
+  @media(max-width:700px){.landing-nav{height:95px;justify-content:space-between;padding:15px 16px}.landing-logo{width:110px}.landing-nav-cta{position:static;font-size:11px;padding-left:12px;gap:7px}.landing-nav-cta :global(.button-icon){width:30px;height:30px}}
+</style>

@@ -1,0 +1,57 @@
+---
+const metrics = [
+  { number: 15, prefix: '+', suffix: '', label: 'años de experiencia' },
+  { number: 500, prefix: '+', suffix: '', label: 'clientes atendidos' },
+  { number: 2, prefix: '+', suffix: ' M€', label: 'gestionados al año en publicidad' },
+  { number: 10, prefix: '', suffix: '', label: 'especialistas en plantilla' },
+  { number: 2, prefix: '', suffix: '', label: 'países: España y Estados Unidos' },
+];
+---
+<section class="results-section" aria-labelledby="results-title">
+  <div class="results-inner">
+    <h2 id="results-title">Resultados que se pueden <span>comprobar.</span></h2>
+    <div class="results-grid">
+      {metrics.map((metric) => <div class="result-metric" aria-label={`${metric.prefix}${metric.number}${metric.suffix} ${metric.label}`}>
+        <strong aria-hidden="true" data-count={metric.number} data-prefix={metric.prefix} data-suffix={metric.suffix}>{metric.prefix}{metric.number}{metric.suffix}</strong>
+        <p aria-hidden="true">{metric.label}</p>
+      </div>)}
+    </div>
+  </div>
+</section>
+<style>
+  .results-section{position:relative;isolation:isolate;overflow:hidden;background:#09090a;color:#fff;padding:clamp(60px,7vw,110px) 24px}
+  .results-section:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle 180px at var(--glow-x,50%) var(--glow-y,50%),rgba(255,106,0,.35),transparent 100%);filter:blur(30px);transition:opacity .25s}
+  .results-section.has-glow:before{opacity:1}.results-inner{max-width:1450px;margin:auto;text-align:center}
+  .results-inner h2{font-size:clamp(36px,4.5vw,66px);font-weight:800;line-height:1.08;letter-spacing:-.06em;margin:0 0 45px}
+  .results-inner h2 span{background:linear-gradient(100deg,#ff6a00,#ffb77e);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .results-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+  .result-metric strong{display:block;color:#ff6a00;font:400 clamp(44px,5.5vw,78px)/1 Manrope,sans-serif;letter-spacing:-.06em;white-space:nowrap}
+  .result-metric p{max-width:190px;margin:9px auto 0;color:#b4b4b9;font-size:15px;line-height:1.5}
+  @media(max-width:800px){.results-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}.results-inner h2{font-size:clamp(36px,8vw,52px)}.result-metric:last-child{grid-column:1/-1}.result-metric strong{font-size:clamp(42px,10vw,65px)}}
+  @media(prefers-reduced-motion:reduce){.results-section:before{transition:none}}
+</style>
+<script>
+  const section = document.querySelector<HTMLElement>('.results-section');
+  if (section && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    section.addEventListener('pointermove', (event) => { const rect = section.getBoundingClientRect(); section.style.setProperty('--glow-x', `${event.clientX - rect.left}px`); section.style.setProperty('--glow-y', `${event.clientY - rect.top}px`); });
+    section.addEventListener('pointerenter', () => section.classList.add('has-glow'));
+    section.addEventListener('pointerleave', () => section.classList.remove('has-glow'));
+  }
+  if (section && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const counters = Array.from(section.querySelectorAll<HTMLElement>('[data-count]'));
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      const duration = 1900;
+      const start = performance.now();
+      const frame = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counters.forEach((counter) => { const value = Number(counter.dataset.count); counter.textContent = `${counter.dataset.prefix || ''}${Math.round(value * eased)}${counter.dataset.suffix || ''}`; });
+        if (progress < 1) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }, { threshold: .2 });
+    observer.observe(section);
+  }
+</script>

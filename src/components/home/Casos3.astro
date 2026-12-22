@@ -1,12 +1,20 @@
 ---
 import ButtonIcon from '../shared/ButtonIcon.astro';
+import ridere from '../../assets/images/INICIO/CASO-RIDERE.webp';
+import udima from '../../assets/images/INICIO/CASO-UDIMA.webp';
+import eset from '../../assets/images/INICIO/CASO-ESET.webp';
+import espai from '../../assets/images/INICIO/CASO-ESPAI.webp';
+import navidad from '../../assets/images/INICIO/CASO-NAVIDAD.webp';
+import entradas from '../../assets/images/INICIO/CASO-ENTRADAS.webp';
+interface Props { landing?: boolean; }
+const { landing = false } = Astro.props;
 const cases = [
-  { name: 'Ridere', category: 'Captación de pacientes | Salud', description: 'Captación de pacientes para una clínica dental, con cada contacto seguido hasta la cita. 14 días de septiembre de 2026.', metrics: [['126', 'contactos en 14 días'], ['64', 'citas concertadas'], ['14,97 €', 'por contacto de implantes'], ['51 %', 'de los contactos acaban en cita']], caption: 'Imágenes reales: página de destino y anuncios de Ridere, con autorización' },
-  { name: 'UDIMA', category: 'Caso de éxito | Educación', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso pendientes de incorporar' },
-  { name: 'ESET', category: 'Caso de éxito | Tecnología', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso pendientes de incorporar' },
-  { name: 'Espai', category: 'Caso de éxito', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso pendientes de incorporar' },
-  { name: 'E-commerce · Navidad', category: 'Caso de éxito | E-commerce', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso pendientes de incorporar' },
-  { name: 'Venta de entradas', category: 'Caso de éxito | Venta de entradas', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso pendientes de incorporar' },
+  { name: 'Ridere', image: ridere, category: landing ? 'Captación de pacientes | Clínica dental' : 'Captación de pacientes | Salud', description: landing ? 'Atraer contactos era la mitad del trabajo. La otra mitad era responder a tiempo: conectamos anuncios, WhatsApp y CRM para que nadie se quedara esperando.' : 'Captación de pacientes para una clínica dental, con cada contacto seguido hasta la cita. 14 días de septiembre de 2026.', metrics: landing ? [['+22k €', 'de inversión gestionada'], ['+1.800', 'contactos registrados en el CRM'], ['22 min', 'de primera respuesta; antes casi 9 horas'], ['+17 x', 'tratamientos por euro invertido']] : [['126', 'contactos en 14 días'], ['64', 'citas concertadas'], ['14,97 €', 'por contacto de implantes'], ['51 %', 'de los contactos acaban en cita']], caption: 'Imágenes reales: página de destino y anuncios de Ridere, con autorización' },
+  { name: 'UDIMA', image: udima, category: 'Caso de éxito | Educación', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso' },
+  { name: 'ESET', image: eset, category: 'Caso de éxito | Tecnología', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso' },
+  { name: 'Espai', image: espai, category: 'Caso de éxito', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso' },
+  { name: 'E-commerce · Navidad', image: navidad, category: 'Caso de éxito | E-commerce', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso' },
+  { name: 'Venta de entradas', image: entradas, category: 'Caso de éxito | Venta de entradas', description: 'Información y resultados de este caso pendientes de incorporar.', metrics: [], caption: 'Imágenes del caso' },
 ];
 ---
 <section class="cases-section" aria-labelledby="cases-heading">
@@ -19,13 +27,13 @@ const cases = [
       {cases.map((item, i) => <button type="button" role="tab" id={`case-tab-${i}`} aria-controls={`case-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{item.name}</button>)}
     </div>
     {cases.map((item, i) => <div class="case-panel" id={`case-panel-${i}`} role="tabpanel" aria-labelledby={`case-tab-${i}`} tabindex="0" hidden={i !== 0}>
-      <div class="case-visual"><span>{item.caption}</span></div>
+      <div class="case-visual"><img src={item.image.src} alt={`Imágenes del caso ${item.name}`} width={item.image.width} height={item.image.height} loading="lazy" /><span>{item.caption}</span></div>
       <div class="case-info">
         <p class="case-category">{item.category}</p>
         <h3>{item.name}</h3>
         <p class="case-description">{item.description}</p>
         {item.metrics.length > 0 && <div class="metrics">{item.metrics.map(([value, label], index) => <div class:list={['metric', { 'metric-highlight': index === 0 }]}><strong>{value}</strong><span>{label}</span></div>)}</div>}
-        <a class="case-cta button-motion" href="/casos-de-exito">Ver caso completo <ButtonIcon /></a>
+        <a class="case-cta button-motion" href={landing ? "/contacto#reserva" : "/casos-de-exito"}>{landing ? "Habla con un especialista" : "Ver caso completo"} <ButtonIcon /></a>
       </div>
     </div>)}
   </div>
@@ -45,6 +53,7 @@ const cases = [
   .cases-tabs button[aria-selected='true']{background:#ff6a00;color:#0b0b0c;border-color:#ff6a00}
   .case-panel:not([hidden]){display:grid;grid-template-columns:1.03fr 1fr;gap:14px;animation:case-in .35s ease both}
   .case-visual{position:relative;min-height:480px;overflow:hidden;border-radius:25px;background:radial-gradient(ellipse at 0 0,rgba(123,48,5,.42),transparent 65%),linear-gradient(140deg,#1d1013 0%,#17101e 48%,#09090a 100%)}
+  .case-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .case-visual span{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);padding:7px 9px;border-radius:5px;background:rgba(0,0,0,.75);color:#ddd;font-size:10px}
   .case-info{border:1px solid #29292b;border-radius:25px;background:#141416;padding:clamp(26px,2.7vw,40px)}
   .case-category{color:#ff6a00;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0 0 22px}

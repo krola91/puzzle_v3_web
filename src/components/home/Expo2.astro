@@ -1,15 +1,11 @@
 ---
+import journeyDesktop from '../../assets/images/INICIO/Fuga de clientes.mp4?url';
+import journeyMobile from '../../assets/images/INICIO/Fuga de clientes-mobile.mp4?url';
+
 const cards = [
   { number: '01', title: 'Invierto cada mes y nadie me dice qué vuelve', text: 'Recibes informes con clics, impresiones y formularios, pero ninguna cifra de ventas. No sabes qué canal te trae clientes ni cuánto cuesta cada uno, así que cada decisión de presupuesto es una apuesta.' },
   { number: '02', title: 'Pago el tráfico y casi nadie contacta', text: 'Cada visita que se va sin contactar es presupuesto perdido. Si la página no deja clara la oferta, tarda en cargar o pide demasiado en el formulario, pagas dos veces por el mismo cliente: una por traerlo y otra por volver a buscarlo.' },
   { number: '03', title: 'Llegan contactos y no se cierran', text: 'Las respuestas llegan tarde y el seguimiento depende de la memoria de cada comercial. El contacto que pagaste acaba comprando a quien le contestó primero, y esa venta perdida no aparece en ningún informe.' },
-];
-const steps = [
-  { title: '01 · Anuncio', detail: '62 siguen', height: '100%' },
-  { title: '02 · Página', detail: '34 siguen', height: '55%' },
-  { title: '03 · Solicitud', detail: '20 siguen', height: '32%' },
-  { title: '04 · Seguimiento', detail: '9 siguen', height: '14%' },
-  { title: '05 · Venta', detail: '9 ventas', height: '14%' },
 ];
 ---
 <section class="expo-two" aria-labelledby="expo-title">
@@ -21,17 +17,10 @@ const steps = [
     <div class="problem-cards">
       {cards.map((card) => <article class="problem-card"><span class="card-number">{card.number}</span><h3>{card.title}</h3><p>{card.text}</p></article>)}
     </div>
-    <div class="journey">
-      <p class="journey-eyebrow">El recorrido de una oportunidad</p>
-      <div class="journey-heading">
-        <h3>Generas interés. <span>Las ventas se pierden<br class="desktop-break" /> por el camino.</span></h3>
-        <p><strong>100</strong> <span>personas interesadas</span></p>
-      </div>
-      <div class="chart" aria-label="De 100 personas interesadas, 62 siguen tras el anuncio, 34 tras la página, 20 tras la solicitud, 9 tras el seguimiento y se consiguen 9 ventas.">
-        {steps.map((step, index) => <div class="chart-step"><div class="bar-space"><div class:list={['chart-bar', { 'chart-bar-final': index === 4 }]} style={`--bar-height:${step.height};--bar-delay:${index * 120}ms`}></div></div><h4>{step.title}</h4><p>{step.detail}</p></div>)}
-      </div>
-      <p class="journey-note">Si solo miras los anuncios, no ves dónde está el problema.</p>
-    </div>
+    <video class="journey-video" autoplay muted loop playsinline preload="metadata" data-desktop={journeyDesktop} data-mobile={journeyMobile} aria-label="El recorrido de una oportunidad hasta la venta">
+      <source src={journeyMobile} type="video/mp4" media="(max-width: 800px)" />
+      <source src={journeyDesktop} type="video/mp4" />
+    </video>
   </div>
 </section>
 <style>
@@ -39,7 +28,7 @@ const steps = [
   .expo-inner{max-width:1600px;margin:auto;background:#f5f3ef;border-radius:40px;padding:clamp(40px,5vw,80px)}
   .expo-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:45px}
   .expo-heading h2{font-size:clamp(40px,4.4vw,68px);line-height:1.02;letter-spacing:-.065em;font-weight:800;margin:0}
-  .expo-heading h2 span,.journey h3 span{background:linear-gradient(100deg,#e85d00,#ffb77e);color:transparent;background-clip:text;-webkit-background-clip:text}
+  .expo-heading h2 span{background:linear-gradient(100deg,#e85d00,#ffb77e);color:transparent;background-clip:text;-webkit-background-clip:text}
   .expo-heading>p{font-size:clamp(16px,1.4vw,20px);line-height:1.5;text-align:right;color:#6b6b6b;margin:0}
   .problem-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .problem-card{background:#fff;border-radius:26px;padding:clamp(24px,2.4vw,38px);transition:background-color .35s,color .35s}
@@ -48,45 +37,40 @@ const steps = [
   .problem-card h3{font-family:Manrope,sans-serif;font-size:clamp(20px,1.7vw,25px);font-weight:800;letter-spacing:-.045em;line-height:1.15;margin:0 0 20px}
   .problem-card p{font-size:clamp(15px,1.1vw,17px);line-height:1.55;color:#6b6b6b;margin:0;transition:color .35s}
   .problem-card:hover p{color:#d2d2d2}
-  .journey{background:#0b0b0c;color:#fff;border-radius:26px;margin-top:45px;padding:clamp(28px,3.3vw,48px)}
-  .journey-eyebrow{color:#ff6a00;text-transform:uppercase;letter-spacing:.13em;font-size:13px;font-weight:700;margin:0 0 18px}
-  .journey-heading{display:flex;align-items:end;justify-content:space-between;gap:30px}
-  .journey-heading h3{font-size:clamp(30px,3.1vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.055em;margin:0}
-  .journey-heading p{display:flex;align-items:baseline;gap:12px;white-space:nowrap;margin:0;color:#a7aebc;font-size:14px}
-  .journey-heading strong{font-family:Manrope,sans-serif;font-size:clamp(45px,4.6vw,64px);color:#ff6a00;line-height:1}
-  .chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:35px}
-  .bar-space{height:105px;display:flex;align-items:end}
-  .chart-bar{height:var(--bar-height);width:100%;border-radius:10px;background:linear-gradient(#ff6a00,#713000);transform-origin:bottom}
-  .chart-bar-final{background:#fff}
-  .chart-step h4{font-family:'Instrument Sans',sans-serif;font-size:16px;font-weight:700;margin:14px 0 12px}
-  .chart-step p,.journey-note{font-size:14px;color:#a7aebc;margin:0}
-  .chart-step:last-child p{color:#fff}
-  .journey-note{margin-top:38px}
+  .journey-video{display:block;width:100%;height:auto;border-radius:26px;margin-top:45px;background:#0b0b0c}
   @media(prefers-reduced-motion:no-preference){
     .js-animated .expo-reveal{opacity:0;transform:translateY(35px);transition:opacity 1s ease,transform 1s ease}
     .js-animated .expo-reveal.is-visible{opacity:1;transform:translateY(0)}
-    .js-animated .chart-bar{transform:scaleY(0)}
-    .js-animated .chart.is-visible .chart-bar{animation:bar-fill 1.5s cubic-bezier(.22,1,.36,1) var(--bar-delay) both}
-    @keyframes bar-fill{0%{transform:scaleY(0)}75%{transform:scaleY(1.08)}100%{transform:scaleY(1)}}
+
   }
   @media(max-width:800px){
     .expo-two{padding:0 12px 12px}.expo-inner{border-radius:28px;padding:36px 20px}
     .expo-heading{display:block;margin-bottom:30px}.expo-heading h2{font-size:clamp(36px,9vw,58px)}.expo-heading>p{text-align:left;margin-top:20px}.desktop-break{display:none}
     .problem-cards{grid-template-columns:1fr}.problem-card{padding:26px}.card-number{margin-bottom:12px}
-    .journey{margin-top:24px;padding:26px 20px}.journey-heading{display:block}.journey-heading p{margin-top:22px}.chart{grid-template-columns:1fr;gap:16px;margin-top:30px}.chart-step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px}.bar-space{grid-column:1/-1;height:16px;align-items:stretch}.chart-bar{height:100%;width:var(--bar-height);transform-origin:left}.chart-step h4{margin:0}.chart-step p{align-self:center}.journey-note{line-height:1.5}
-    .js-animated .chart-bar{transform:scaleX(0)}
-    .js-animated .chart.is-visible .chart-bar{animation-name:bar-fill-mobile}
-    @keyframes bar-fill-mobile{0%{transform:scaleX(0)}75%{transform:scaleX(1.04)}100%{transform:scaleX(1)}}
+    .journey-video{margin-top:24px;border-radius:20px}
   }
   @media(prefers-reduced-motion:reduce){.problem-card,.problem-card p{transition:none}}
 </style>
 <script>
+  const video = document.querySelector<HTMLVideoElement>('.journey-video');
+  const mobileViewport = window.matchMedia('(max-width: 800px)');
+  const updateVideo = () => {
+    if (!video) return;
+    const source = mobileViewport.matches ? video.dataset.mobile : video.dataset.desktop;
+    if (!source || video.getAttribute('src') === source) return;
+    video.src = source;
+    video.load();
+    void video.play().catch(() => {});
+  };
+  updateVideo();
+  mobileViewport.addEventListener('change', updateVideo);
+
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const section = document.querySelector('.expo-two');
     section?.classList.add('js-animated');
     const observer = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
     }, { threshold: 0.15 });
-    section?.querySelectorAll('.expo-reveal, .chart').forEach((element) => observer.observe(element));
+    section?.querySelectorAll('.expo-reveal').forEach((element) => observer.observe(element));
   }
 </script>

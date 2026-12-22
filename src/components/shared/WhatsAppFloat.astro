@@ -1,0 +1,22 @@
+---
+import whatsappIcon from '../../assets/images/shared/whatsapp-float.webp';
+---
+<div class="whatsapp-float">
+  <a class="whatsapp-link" href="https://wa.me/34123456789" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp en una nueva pestaña">
+    <img src={whatsappIcon.src} alt="" width="56" height="56" loading="lazy" />
+  </a>
+  <div class="whatsapp-notice">
+    Romica Toma (Puzzle Marketing) usará este chat para atender tu consulta. Tus derechos y más información: <a href="/privacidad">Políticas de privacidad</a>.
+  </div>
+</div>
+<style>
+  .whatsapp-float{position:fixed;z-index:110;right:20px;bottom:20px}
+  .whatsapp-link{display:block;width:60px;height:60px;border-radius:50%;box-shadow:0 5px 20px #0003}
+  .whatsapp-link img{display:block;width:100%;height:100%;border-radius:50%}
+  .whatsapp-link:focus-visible,.whatsapp-notice a:focus-visible{outline:3px solid #ff6a00;outline-offset:3px}
+  .whatsapp-notice{position:absolute;bottom:100%;right:0;width:min(310px,calc(100vw - 40px));padding:15px 17px;border-radius:16px;background:#fff;box-shadow:0 5px 25px #0003;color:#222;font:400 13px/1.5 'Instrument Sans',sans-serif;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+  .whatsapp-notice a{color:#a84400;text-decoration:underline}
+  .whatsapp-link:hover + .whatsapp-notice,.whatsapp-notice:hover,.whatsapp-float:focus-within .whatsapp-notice{opacity:1;visibility:visible;transform:translateY(0)}
+  @media(max-width:700px){.whatsapp-float{display:none}}
+  @media(prefers-reduced-motion:reduce){.whatsapp-notice{transition:none}}
+</style>

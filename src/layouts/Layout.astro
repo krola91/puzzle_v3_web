@@ -7,9 +7,11 @@ import HeadingTypewriter from '../components/shared/HeadingTypewriter.astro';
 import MobileNavigation from '../components/shared/MobileNavigation.astro';
 import MobileResponsive from '../components/shared/MobileResponsive.astro';
 import CookieConsent from '../components/shared/CookieConsent.astro';
+import WhatsAppFloat from '../components/shared/WhatsAppFloat.astro';
+import LandingNav from '../components/landing-a/Navbar.astro';
 import '../styles/global.css';
-interface Props { title: string; description: string; homeSocial?: boolean; socialImage?: string; noindex?: boolean; }
-const { title, description, homeSocial = false, socialImage, noindex = false } = Astro.props;
+interface Props { title: string; description: string; homeSocial?: boolean; socialImage?: string; noindex?: boolean; landing?: boolean; localBudget?: boolean; }
+const { title, description, homeSocial = false, socialImage, noindex = false, landing = false, localBudget = landing } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -17,10 +19,11 @@ const { title, description, homeSocial = false, socialImage, noindex = false } =
   <body>
     <CustomCursor />
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <Navigation />
+    {landing ? <LandingNav localBudget={localBudget} /> : <Navigation />}
     <main id="contenido"><slot /></main>
-    <Footer />
-    <MobileNavigation />
+    <Footer landing={localBudget} />
+    {!landing && <MobileNavigation />}
+    <WhatsAppFloat />
     <CookieConsent />
     <HeadingTypewriter />
     <MobileResponsive />
