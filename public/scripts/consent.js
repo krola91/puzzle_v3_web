@@ -40,6 +40,7 @@
       current = choice;
       if (loaded && (!choice.analytics || !choice.advertising)) { window.location.reload(); return true; }
       publish('puzzle_consent_update', choice);
+      window.dispatchEvent(new CustomEvent('puzzle-consent-change', { detail: choice }));
       load(choice);
       return true;
     }

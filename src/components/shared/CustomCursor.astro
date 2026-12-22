@@ -38,6 +38,7 @@
     };
     window.addEventListener('pointermove', (event) => {
       if (event.pointerType === 'touch') return;
+      if (event.target instanceof HTMLIFrameElement && event.target.matches('[data-highlevel-form], [data-highlevel-booking]')) return;
       x = event.clientX; y = event.clientY;
       dot.style.transform = `translate3d(${x - 4}px, ${y - 4}px, 0)`;
       if (!started) { ringX = x; ringY = y; started = true; }
@@ -49,6 +50,12 @@
       if (!event.relatedTarget) { cursor.classList.remove('is-visible'); document.documentElement.classList.remove('has-custom-cursor'); }
     });
     window.addEventListener('blur', () => { cursor.classList.remove('is-visible'); document.documentElement.classList.remove('has-custom-cursor'); });
+    document.querySelectorAll<HTMLIFrameElement>('[data-highlevel-form], [data-highlevel-booking]').forEach((iframe) => {
+      iframe.addEventListener('pointerenter', () => {
+        cursor.classList.remove('is-visible');
+        document.documentElement.classList.remove('has-custom-cursor');
+      });
+    });
     const logo = document.querySelector('.nav-logo');
     logo?.addEventListener('pointerenter', () => cursor.classList.add('is-over-logo'));
     logo?.addEventListener('pointerleave', () => cursor.classList.remove('is-over-logo'));
